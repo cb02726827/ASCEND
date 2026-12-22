@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCEND | Fitness RPG</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d1b;
+  color: white;
+}
+header {
+  padding: 24px 20px;
+  background: #101a32;
+  border-bottom: 1px solid #20345a;
+}
+.logo {
+  color: #43a5ff;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+header p { color: #91a6c9; margin-bottom: 0; }
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #111c33;
+  border: 1px solid #263a60;
+  border-radius: 15px;
+  padding: 19px;
+  margin-bottom: 17px;
+}
+h2 { margin-top: 0; }
+.muted { color: #9aaccb; }
+.level {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.level-number {
+  font-size: 35px;
+  font-weight: bold;
+  color: #43a5ff;
+}
+.bar {
+  height: 12px;
+  background: #26344e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.fill {
+  height: 100%;
+  background: #278cff;
+  width: 0%;
+  transition: width .3s;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.stat {
+  background: #182743;
+  padding: 15px;
+  border-radius: 12px;
+}
+.stat strong {
+  display: block;
+  color: #43a5ff;
+  font-size: 23px;
+  margin-top: 7px;
+}
+.quest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #263a60;
+}
+.quest:last-child { border-bottom: none; }
+button {
+  background: #278cff;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  background: #35435b;
+  color: #aab6c9;
+}
+nav {
+  display: flex;
+  justify-content: space-around;
+  gap: 5px;
+  padding: 15px 5px;
+  background: #101a32;
+  position: sticky;
+  bottom: 0;
+}
+nav button {
+  background: transparent;
+  color: #a8b8d3;
+  padding: 10px 8px;
+}
+nav button.active { color: #43a5ff; }
+.screen { display: none; }
+.screen.active { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ASCEND</div>
+  <p>BUILD YOURSELF. LEVEL UP.</p>
+</header>
+
+<main>
+  <section id="home" class="screen active">
+    <div class="card">
+      <div class="level">
+        <div>
+          <div class="muted">CURRENT LEVEL</div>
+          <div class="level-number" id="level">1</div>
+        </div>
+        <div style="text-align:right">
+          <div class="muted">TOTAL XP</div>
+          <strong id="xp">0 XP</strong>
+        </div>
+      </div>
+      <div class="bar"><div class="fill" id="progress"></div></div>
+      <p class="muted" id="next">0 / 500 XP to next level</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">QUESTS COMPLETED<strong id="completed">0</strong></div>
+      <div class="stat">CURRENT STREAK<strong id="streak">0 days</strong></div>
+    </div>
+
+    <div class="card" style="margin-top:17px">
+      <h2>Welcome to ASCEND</h2>
+      <p class="muted">Every workout is progress. Every day is another opportunity to level up.</p>
+    </div>
+  </section>
+
+  <section id="quests" class="screen">
+    <div class="card">
+      <h2>Daily Quests</h2>
+      <p class="muted">Complete your quests to earn XP!</p>
+
+      <div class="quest">
+        <div>🚶 Movement<br><small class="muted">Take a short walk · 50 XP</small></div>
+        <button onclick="claim(0)">Claim</button>
+      </div>
+
+      <div class="quest">
+        <div>💧 Hydration<br><small class="muted">Drink some water · 25 XP</small></div>
+        <button onclick="claim(1)">Claim</button>
+      </div>
+
+      <div class="quest">
+        <div>💪 Strength<br><small class="muted">Complete a comfortable strength session · 75 XP</small></div>
+        <button onclick="claim(2)">Claim</button>
+      </div>
+
+      <div class="quest">
+        <div>🧘 Recovery<br><small class="muted">Stretch or take time to recover · 50 XP</small></div>
+        <button onclick="claim(3)">Claim</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranks" class="screen">
+    <div class="card">
+      <h2>🏆 Rankings</h2>
+      <p class="muted">Your future competition starts here.</p>
+      <p>Global leaderboard coming soon!</p>
+      <p class="muted">Online rankings will require accounts and a shared database.</p>
+    </div>
+  </section>
+
+  <section id="profile" class="screen">
+    <div class="card">
+      <h2>Your Profile</h2>
+      <p>Player: ASCENDER</p>
+      <p>Level: <strong id="profileLevel">1</strong></p>
+      <p>Total XP: <strong id="profileXP">0</strong></p>
+      <p>Completed quests: <strong id="profileCompleted">0</strong></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="showScreen('home',this)">Home</button>
+  <button onclick="showScreen('quests',this)">Quests</button>
+  <button onclick="showScreen('ranks',this)">Ranks</button>
+  <button onclick="showScreen('profile',this)">Profile</button>
+</nav>
+
+<script>
+let xp = Number(localStorage.getItem("ascendXP")) || 0;
+let completed = JSON.parse(localStorage.getItem("ascendCompleted") || "[]");
+
+const rewards = [50, 25, 75, 50];
+
+function update() {
+  const level = Math.floor(xp / 500) + 1;
+  const progress = xp % 500;
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("xp").textContent = xp + " XP";
+  document.getElementById("progress").style.width = (progress / 500 * 100) + "%";
+  document.getElementById("next").textContent = progress + " / 500 XP to next level";
+  document.getElementById("completed").textContent = completed.length;
+  document.getElementById("profileLevel").textContent = level;
+  document.getElementById("profileXP").textContent = xp;
+  document.getElementById("profileCompleted").textContent = completed.length;
+
+  document.querySelectorAll(".quest button").forEach((button, i) => {
+    button.disabled = completed.includes(i);
+    button.textContent = completed.includes(i) ? "Completed" : "Claim";
+  });
+
+  localStorage.setItem("ascendXP", xp);
+  localStorage.setItem("ascendCompleted", JSON.stringify(completed));
+}
+
+function claim(index) {
+  if (completed.includes(index)) return;
+  completed.push(index);
+  xp += rewards[index];
+  update();
+}
+
+function showScreen(id, button) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  button.classList.add("active");
+}
+
+update();
+</script>
+
+</body>
+</html>
