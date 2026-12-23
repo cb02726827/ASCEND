@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f20">
 <title>ASCEND | Level Up Your Life</title>
-
 <style>
 :root {
   --bg:#080f20;--panel:#101d35;--blue:#238cff;
@@ -15,9 +14,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  min-height:100vh;background:radial-gradient(ellipse at top,#142b50,transparent 55%),var(--bg);
-  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:100px
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#142b50,transparent 55%),var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding-bottom:105px
 }
 button,input{font:inherit}
 button{cursor:pointer}
@@ -37,8 +38,9 @@ h3{font-size:16px}
 .subtitle{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.5}
 .card{
   background:linear-gradient(145deg,#142746,#0e1a30);
-  border:1px solid var(--border);border-radius:19px;padding:19px;
-  margin-bottom:15px;box-shadow:0 12px 35px rgba(0,0,0,.12)
+  border:1px solid var(--border);border-radius:19px;
+  padding:19px;margin-bottom:15px;
+  box-shadow:0 12px 35px rgba(0,0,0,.12)
 }
 .player-card{
   background:radial-gradient(circle at 90% 10%,rgba(35,140,255,.28),transparent 45%),linear-gradient(145deg,#142d50,#101b32)
@@ -52,7 +54,11 @@ h3{font-size:16px}
 .avatar{width:53px;height:53px;font-size:25px}
 .player-name{flex:1;min-width:0}
 .player-name h2{margin:0;font-size:20px}
-.level-pill{border:1px solid rgba(67,217,255,.35);background:rgba(35,140,255,.12);color:var(--cyan);padding:8px 11px;border-radius:12px;font-size:11px;font-weight:800}
+.level-pill{
+  border:1px solid rgba(67,217,255,.35);
+  background:rgba(35,140,255,.12);color:var(--cyan);
+  padding:8px 11px;border-radius:12px;font-size:11px;font-weight:800
+}
 .xp-details{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:22px 0 9px}
 .progress-track{width:100%;height:11px;border-radius:20px;background:#071225;overflow:hidden}
 .progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}
@@ -63,15 +69,28 @@ h3{font-size:16px}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
 .section-heading h2{margin:0}
 .section-heading span{font-size:10px;color:var(--cyan);letter-spacing:2px}
-.quest,.custom-task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.quest,.custom-task{
+  display:flex;align-items:center;gap:12px;padding:14px 0;
+  border-bottom:1px solid var(--border)
+}
 .quest:last-child,.custom-task:last-child{border-bottom:0}
-.quest-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(35,140,255,.14);font-size:20px}
+.quest-icon{
+  width:42px;height:42px;display:grid;place-items:center;
+  border-radius:12px;background:rgba(35,140,255,.14);font-size:20px
+}
 .quest-info{flex:1;min-width:0}
 .quest-title{font-size:13px;font-weight:750;overflow-wrap:anywhere}
 .reward{color:var(--cyan);font-size:11px;margin-top:5px;font-weight:700}
-.primary{background:linear-gradient(100deg,#167aff,#20bfff);color:white;border:0;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:850}
+.primary{
+  background:linear-gradient(100deg,#167aff,#20bfff);
+  color:white;border:0;border-radius:10px;padding:10px 14px;
+  font-size:11px;font-weight:850
+}
 .primary:disabled{background:#243754;color:#8da3c4;cursor:default}
-.secondary{background:transparent;border:1px solid var(--border);color:var(--cyan);border-radius:9px;padding:9px 11px;font-size:11px}
+.secondary{
+  background:transparent;border:1px solid var(--border);
+  color:var(--cyan);border-radius:9px;padding:9px 11px;font-size:11px
+}
 .danger{color:#ff9292;border-color:rgba(255,120,120,.25)}
 .custom-form,.profile-edit{display:grid;gap:11px;margin-top:16px}
 .custom-form input,.search-input{
@@ -92,18 +111,23 @@ h3{font-size:16px}
 .profile-center h2{margin:0}
 .bottom-nav{
   position:fixed;z-index:10;bottom:0;left:0;width:100%;
-  display:grid;grid-template-columns:repeat(5,1fr);
+  display:grid;grid-template-columns:repeat(6,1fr);
   background:rgba(8,15,32,.95);backdrop-filter:blur(18px);
-  border-top:1px solid var(--border);padding:11px 5px max(15px,env(safe-area-inset-bottom))
+  border-top:1px solid var(--border);
+  padding:11px 3px max(15px,env(safe-area-inset-bottom))
 }
-.nav-button{background:transparent;border:0;color:var(--muted);display:grid;justify-items:center;gap:5px;font-size:10px;font-weight:700}
+.nav-button{
+  background:transparent;border:0;color:var(--muted);
+  display:grid;justify-items:center;gap:5px;font-size:10px;font-weight:700
+}
 .nav-icon{font-size:19px}
 .nav-button.active{color:var(--cyan)}
 .toast{
-  position:fixed;z-index:20;bottom:95px;left:50%;transform:translateX(-50%);
-  background:#16385d;border:1px solid rgba(67,217,255,.4);color:white;
-  padding:12px 18px;border-radius:12px;font-size:12px;display:none;
-  max-width:90%;text-align:center
+  position:fixed;z-index:20;bottom:100px;left:50%;
+  transform:translateX(-50%);background:#16385d;
+  border:1px solid rgba(67,217,255,.4);color:white;
+  padding:12px 18px;border-radius:12px;font-size:12px;
+  display:none;max-width:90%;text-align:center
 }
 /* BODY TRACKER */
 .tracker-video-wrap{
@@ -116,18 +140,48 @@ h3{font-size:16px}
   text-align:center;color:var(--muted);padding:20px;font-size:13px
 }
 .tracker-count{
-  text-align:center;font-size:65px;font-weight:950;
-  color:var(--cyan);text-shadow:0 0 25px rgba(67,217,255,.3);
-  line-height:1.1;margin:15px 0 5px
+  text-align:center;font-size:65px;font-weight:950;color:var(--cyan);
+  text-shadow:0 0 25px rgba(67,217,255,.3);line-height:1.1;margin:15px 0 5px
 }
 .tracker-status{text-align:center;color:var(--muted);font-size:12px;min-height:20px}
 .tracker-buttons{display:flex;gap:9px;margin-top:15px}
 .tracker-buttons button{flex:1}
 .exercise-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.exercise-option{padding:15px 8px;background:#09152a;color:var(--muted);border:1px solid var(--border);border-radius:12px;font-weight:800}
+.exercise-option{
+  padding:15px 8px;background:#09152a;color:var(--muted);
+  border:1px solid var(--border);border-radius:12px;font-weight:800
+}
 .exercise-option.selected{color:var(--cyan);border-color:var(--blue);background:rgba(35,140,255,.13)}
 .camera-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
-@media(min-width:600px){main{padding-top:20px}header{padding-top:35px}}
+/* SKILL TREES */
+.skill-branch{margin-bottom:15px}
+.branch-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.branch-icon{
+  width:45px;height:45px;display:grid;place-items:center;
+  border-radius:13px;background:rgba(35,140,255,.16);font-size:23px
+}
+.skill-node{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 0;border-top:1px solid var(--border)
+}
+.skill-node-info{flex:1;min-width:0}
+.skill-node-name{font-size:13px;font-weight:800}
+.skill-node-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}
+.unlocked-label{font-size:10px;color:var(--green);font-weight:800}
+.pack-card{display:flex;gap:13px;align-items:center}
+.pack-icon{
+  width:50px;height:50px;flex-shrink:0;display:grid;
+  place-items:center;border-radius:14px;background:rgba(35,140,255,.15);
+  font-size:25px
+}
+.pack-info{flex:1;min-width:0}
+.pack-name{font-size:14px;font-weight:850}
+.pack-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:5px}
+.pack-cost{color:var(--cyan);font-size:11px;font-weight:800;margin-top:6px}
+@media(min-width:600px){
+  main{padding-top:20px}
+  header{padding-top:35px}
+}
 </style>
 </head>
 
@@ -193,9 +247,7 @@ h3{font-size:16px}
     </div>
     <div class="tracker-video-wrap">
       <video id="cameraVideo" autoplay muted playsinline></video>
-      <div class="camera-placeholder" id="cameraPlaceholder">
-        Camera is off.<br>Press Start Camera when you're ready.
-      </div>
+      <div class="camera-placeholder" id="cameraPlaceholder">Camera is off.<br>Press Start Camera when you're ready.</div>
     </div>
     <div class="tracker-count" id="repCount">0</div>
     <div class="tracker-status" id="trackerStatus">Ready when you are.</div>
@@ -203,9 +255,7 @@ h3{font-size:16px}
       <button class="primary" id="startCamera">START CAMERA</button>
       <button class="secondary" id="stopCamera" disabled>STOP</button>
     </div>
-    <div class="camera-note">
-      Camera permission is requested only when you start. Pose detection runs on your device; video is not recorded or uploaded by this tracker. Good lighting and a side view help accuracy.
-    </div>
+    <div class="camera-note">Camera permission is requested only when you start. Pose detection runs on your device; video is not recorded or uploaded by this tracker. Good lighting and a side view help accuracy.</div>
   </div>
   <div class="card">
     <h3>Session Rewards</h3>
@@ -216,6 +266,21 @@ h3{font-size:16px}
     <h3>Exercise safely</h3>
     <div class="subtitle">Use comfortable movements, take breaks, and stop if you feel pain, dizzy, or unusually tired. The counter is an estimate and may miss or miscount reps.</div>
   </div>
+</section>
+
+<!-- SKILL TREE -->
+<section id="skills" class="screen">
+  <div class="section-heading"><h2>Skill Trees</h2><span>UPGRADE YOURSELF</span></div>
+  <div class="card player-card">
+    <div class="stat-label">AVAILABLE SKILL POINTS</div>
+    <div class="stat-number" id="skillPoints">0</div>
+    <div class="subtitle">Earn one Skill Point every level. Your current level is already counted!</div>
+    <div class="subtitle" id="skillPointsSpent"></div>
+  </div>
+  <div class="section-heading"><h2>Upgrade Branches</h2><span>YOUR PATH</span></div>
+  <div id="skillBranches"></div>
+  <div class="section-heading"><h2>Workout Pack Store</h2><span>UNLOCK NEW QUESTS</span></div>
+  <div id="workoutPacks"></div>
 </section>
 
 <section id="ranks" class="screen">
@@ -257,6 +322,7 @@ h3{font-size:16px}
   <button class="nav-button active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
   <button class="nav-button" data-screen="quests"><span class="nav-icon">⚔</span>Quests</button>
   <button class="nav-button" data-screen="tracker"><span class="nav-icon">📷</span>Tracker</button>
+  <button class="nav-button" data-screen="skills"><span class="nav-icon">🌳</span>Skills</button>
   <button class="nav-button" data-screen="ranks"><span class="nav-icon">🏆</span>Ranks</button>
   <button class="nav-button" data-screen="profile"><span class="nav-icon">👤</span>Profile</button>
 </nav>
@@ -265,7 +331,7 @@ h3{font-size:16px}
 <script type="module">
 "use strict";
 
-/* EXISTING ASCEND STORAGE */
+/* QUEST DATA */
 const DAILY_QUESTS=[
 {id:"movement",name:"Movement",description:"Complete some healthy movement.",xp:50,icon:"🏃"},
 {id:"hydration",name:"Hydration",description:"Remember to drink water.",xp:25,icon:"💧"},
@@ -273,125 +339,481 @@ const DAILY_QUESTS=[
 {id:"recovery",name:"Recovery",description:"Make time for rest and recovery.",xp:50,icon:"🌙"}
 ];
 
+const SKILL_BRANCHES=[
+{
+ id:"strength",name:"Strength",icon:"💪",
+ description:"Build your strength-themed quest collection.",
+ upgrades:[
+  {id:"strength1",name:"Foundation",desc:"Unlock a strength-themed achievement.",cost:1},
+  {id:"strength2",name:"Technique",desc:"Unlock an extra strength quest.",cost:1},
+  {id:"strength3",name:"Mastery",desc:"Unlock the Strength Specialist title.",cost:1}
+ ]
+},
+{
+ id:"endurance",name:"Endurance",icon:"🏃",
+ description:"Explore movement and stamina challenges.",
+ upgrades:[
+  {id:"endurance1",name:"First Steps",desc:"Unlock an endurance-themed achievement.",cost:1},
+  {id:"endurance2",name:"Momentum",desc:"Unlock an extra endurance quest.",cost:1},
+  {id:"endurance3",name:"Explorer",desc:"Unlock the Endurance Explorer title.",cost:1}
+ ]
+},
+{
+ id:"discipline",name:"Discipline",icon:"🧠",
+ description:"Build routines and consistency.",
+ upgrades:[
+  {id:"discipline1",name:"Focus",desc:"Unlock a discipline-themed achievement.",cost:1},
+  {id:"discipline2",name:"Consistency",desc:"Unlock an extra routine quest.",cost:1},
+  {id:"discipline3",name:"Commitment",desc:"Unlock the Discipline Champion title.",cost:1}
+ ]
+}
+];
+
+const WORKOUT_PACKS=[
+{
+ id:"strengthPack",name:"Strength Pack",icon:"💪",cost:3,
+ desc:"Strength-themed quests and bodyweight movement.",
+ quests:[
+  {id:"pack_strength_1",name:"Strength Practice",description:"Practice a comfortable strength activity.",xp:40,icon:"💪"},
+  {id:"pack_strength_2",name:"Movement Technique",description:"Focus on controlled movement and good form.",xp:35,icon:"🎯"}
+ ]
+},
+{
+ id:"endurancePack",name:"Endurance Pack",icon:"🏃",cost:3,
+ desc:"Walking, outdoor exploration, and stamina challenges.",
+ quests:[
+  {id:"pack_endurance_1",name:"Outdoor Explorer",description:"Spend some time exploring outdoors.",xp:35,icon:"🌲"},
+  {id:"pack_endurance_2",name:"Movement Break",description:"Take a comfortable movement break.",xp:30,icon:"👟"}
+ ]
+},
+{
+ id:"recoveryPack",name:"Recovery Pack",icon:"🌙",cost:2,
+ desc:"Stretching, mobility, and rest-day routines.",
+ quests:[
+  {id:"pack_recovery_1",name:"Recovery Time",description:"Make time for rest and relaxation.",xp:30,icon:"🌙"},
+  {id:"pack_recovery_2",name:"Gentle Mobility",description:"Try some comfortable, gentle stretches.",xp:30,icon:"🧘"}
+ ]
+},
+{
+ id:"calisthenicsPack",name:"Calisthenics Pack",icon:"🤸",cost:4,
+ desc:"Bodyweight movement and technique challenges.",
+ quests:[
+  {id:"pack_calisthenics_1",name:"Bodyweight Basics",description:"Practice a comfortable bodyweight movement.",xp:40,icon:"🤸"},
+  {id:"pack_calisthenics_2",name:"Control and Balance",description:"Try a gentle balance or coordination activity.",xp:35,icon:"⚖️"}
+ ]
+}
+];
+
+/* STORAGE */
 function readJSON(key,fallback){
-  try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}
-  catch{return fallback}
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch{return fallback}
 }
 
 let xp=Math.max(0,Number(localStorage.getItem("ascendXP"))||0);
 let completed=readJSON("ascendCompleted",[]);
 if(!Array.isArray(completed))completed=[];
+
 let customTasks=readJSON("ascendCustomTasks",[]);
 if(!Array.isArray(customTasks))customTasks=[];
+
 let username=localStorage.getItem("ascendUsername")||"ASCENDER";
 
+let unlockedSkills=readJSON("ascendUnlockedSkills",[]);
+if(!Array.isArray(unlockedSkills))unlockedSkills=[];
+
+let unlockedPacks=readJSON("ascendUnlockedPacks",[]);
+if(!Array.isArray(unlockedPacks))unlockedPacks=[];
+
+let spentSkillPoints=Math.max(0,Number(localStorage.getItem("ascendSpentSkillPoints"))||0);
+
 function saveProgress(){
-  localStorage.setItem("ascendXP",String(xp));
-  localStorage.setItem("ascendCompleted",JSON.stringify(completed));
+ localStorage.setItem("ascendXP",String(xp));
+ localStorage.setItem("ascendCompleted",JSON.stringify(completed));
 }
-function saveCustomTasks(){localStorage.setItem("ascendCustomTasks",JSON.stringify(customTasks))}
-function saveUsername(){localStorage.setItem("ascendUsername",username)}
+function saveCustomTasks(){
+ localStorage.setItem("ascendCustomTasks",JSON.stringify(customTasks));
+}
+function saveUsername(){
+ localStorage.setItem("ascendUsername",username);
+}
+function saveSkills(){
+ localStorage.setItem("ascendUnlockedSkills",JSON.stringify(unlockedSkills));
+ localStorage.setItem("ascendUnlockedPacks",JSON.stringify(unlockedPacks));
+ localStorage.setItem("ascendSpentSkillPoints",String(spentSkillPoints));
+}
 function getLevel(){return Math.floor(xp/500)+1}
 function getProgress(){return xp%500}
 
+/* SKILL POINTS */
+function totalSkillPoints(){return getLevel()-1}
+function availableSkillPoints(){
+ return Math.max(0,totalSkillPoints()-spentSkillPoints);
+}
+function spendSkillPoints(amount){
+ if(availableSkillPoints()<amount)return false;
+ spentSkillPoints+=amount;
+ saveSkills();
+ return true;
+}
+
+/* NOTIFICATIONS */
 let toastTimer;
 function showToast(message){
-  const toast=document.getElementById("toast");
-  toast.textContent=message;toast.style.display="block";
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.style.display="none",2300);
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.style.display="none",2300);
 }
 
 /* NAVIGATION */
 document.querySelectorAll(".nav-button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const target=button.dataset.screen;
-    document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===target));
-    document.querySelectorAll(".nav-button").forEach(n=>n.classList.toggle("active",n===button));
-    window.scrollTo({top:0,behavior:"smooth"});
-    if(target!=="tracker"&&cameraStream)stopTracking(false);
-    update();
-  });
+ button.addEventListener("click",()=>{
+  const target=button.dataset.screen;
+  document.querySelectorAll(".screen").forEach(s=>
+   s.classList.toggle("active",s.id===target)
+  );
+  document.querySelectorAll(".nav-button").forEach(n=>
+   n.classList.toggle("active",n===button)
+  );
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(target!=="tracker"&&cameraStream)stopTracking(false);
+  update();
+ });
 });
 
-/* DAILY QUESTS */
+/* QUESTS */
+function allQuests(){
+ const packQuests=WORKOUT_PACKS
+  .filter(pack=>unlockedPacks.includes(pack.id))
+  .flatMap(pack=>pack.quests);
+ return [...DAILY_QUESTS,...packQuests];
+}
+
 function claimDailyQuest(id){
-  if(completed.includes(id)){showToast("Already claimed!");return}
-  const quest=DAILY_QUESTS.find(q=>q.id===id);
-  if(!quest)return;
-  const oldLevel=getLevel();
-  completed.push(id);xp+=quest.xp;saveProgress();update();
-  showToast("+"+quest.xp+" XP earned!");
-  checkLevelUp(oldLevel);
+ if(completed.includes(id)){showToast("Already claimed!");return}
+ const quest=allQuests().find(q=>q.id===id);
+ if(!quest)return;
+ const oldLevel=getLevel();
+ completed.push(id);
+ xp+=quest.xp;
+ saveProgress();
+ update();
+ showToast("+"+quest.xp+" XP earned!");
+ checkLevelUp(oldLevel);
 }
+
 function createDailyQuest(quest){
-  const done=completed.includes(quest.id);
-  const row=document.createElement("div");row.className="quest";
-  const icon=document.createElement("div");icon.className="quest-icon";icon.textContent=quest.icon;
-  const info=document.createElement("div");info.className="quest-info";
-  const title=document.createElement("div");title.className="quest-title";title.textContent=quest.name;
-  const desc=document.createElement("div");desc.className="subtitle";desc.textContent=quest.description;
-  const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+quest.xp+" XP";
-  info.append(title,desc,reward);
-  const btn=document.createElement("button");btn.className="primary";btn.textContent=done?"Done ✓":"Claim";btn.disabled=done;btn.onclick=()=>claimDailyQuest(quest.id);
-  row.append(icon,info,btn);return row;
+ const done=completed.includes(quest.id);
+ const row=document.createElement("div");
+ row.className="quest";
+
+ const icon=document.createElement("div");
+ icon.className="quest-icon";
+ icon.textContent=quest.icon;
+
+ const info=document.createElement("div");
+ info.className="quest-info";
+
+ const title=document.createElement("div");
+ title.className="quest-title";
+ title.textContent=quest.name;
+
+ const desc=document.createElement("div");
+ desc.className="subtitle";
+ desc.textContent=quest.description;
+
+ const reward=document.createElement("div");
+ reward.className="reward";
+ reward.textContent="+"+quest.xp+" XP";
+
+ info.append(title,desc,reward);
+
+ const btn=document.createElement("button");
+ btn.className="primary";
+ btn.textContent=done?"Done ✓":"Claim";
+ btn.disabled=done;
+ btn.onclick=()=>claimDailyQuest(quest.id);
+
+ row.append(icon,info,btn);
+ return row;
 }
+
 function renderDaily(){
-  const home=document.getElementById("homeQuestList"),list=document.getElementById("dailyQuestList");
-  home.replaceChildren();list.replaceChildren();
-  DAILY_QUESTS.forEach(q=>{home.append(createDailyQuest(q));list.append(createDailyQuest(q))});
+ const home=document.getElementById("homeQuestList");
+ const list=document.getElementById("dailyQuestList");
+ home.replaceChildren();
+ list.replaceChildren();
+ allQuests().forEach(q=>{
+  home.append(createDailyQuest(q));
+  list.append(createDailyQuest(q));
+ });
 }
 
 /* CUSTOM TASKS */
 function addCustomTask(event){
-  event.preventDefault();
-  const name=document.getElementById("customName").value.trim();
-  const reward=Number(document.getElementById("customXP").value);
-  if(!name){showToast("Enter a task name.");return}
-  if(!Number.isInteger(reward)||reward<5||reward>200){showToast("XP must be 5–200.");return}
-  customTasks.push({id:Date.now()+"-"+Math.random(),name,xp:reward,done:false});
-  saveCustomTasks();document.getElementById("customName").value="";
-  document.getElementById("customXP").value="25";update();showToast("Custom task added!");
+ event.preventDefault();
+ const name=document.getElementById("customName").value.trim();
+ const reward=Number(document.getElementById("customXP").value);
+
+ if(!name){showToast("Enter a task name.");return}
+ if(!Number.isInteger(reward)||reward<5||reward>200){
+  showToast("XP must be 5–200.");
+  return;
+ }
+
+ customTasks.push({
+  id:Date.now()+"-"+Math.random(),
+  name,xp:reward,done:false
+ });
+ saveCustomTasks();
+ document.getElementById("customName").value="";
+ document.getElementById("customXP").value="25";
+ update();
+ showToast("Custom task added!");
 }
+
 function claimCustomTask(id){
-  const task=customTasks.find(t=>t.id===id);
-  if(!task||task.done)return;
-  const oldLevel=getLevel();task.done=true;xp+=task.xp;
-  saveCustomTasks();saveProgress();update();showToast("+"+task.xp+" XP earned!");checkLevelUp(oldLevel);
+ const task=customTasks.find(t=>t.id===id);
+ if(!task||task.done)return;
+
+ const oldLevel=getLevel();
+ task.done=true;
+ xp+=task.xp;
+ saveCustomTasks();
+ saveProgress();
+ update();
+ showToast("+"+task.xp+" XP earned!");
+ checkLevelUp(oldLevel);
 }
+
 function deleteCustomTask(id){
-  if(!confirm("Delete this custom task?"))return;
-  customTasks=customTasks.filter(t=>t.id!==id);saveCustomTasks();update();showToast("Task deleted.");
+ if(!confirm("Delete this custom task?"))return;
+ customTasks=customTasks.filter(t=>t.id!==id);
+ saveCustomTasks();
+ update();
+ showToast("Task deleted.");
 }
+
 function renderCustom(){
-  const list=document.getElementById("customTaskList");
-  list.replaceChildren();
-  document.getElementById("customCount").textContent=customTasks.length+" TASKS";
-  if(!customTasks.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No custom tasks yet. Create your first mission!";list.append(empty);return}
-  customTasks.forEach(task=>{
-    const row=document.createElement("div");row.className="custom-task";
-    const info=document.createElement("div");info.className="quest-info";
-    const title=document.createElement("div");title.className="quest-title";title.textContent=task.name;
-    const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+task.xp+" XP";
-    info.append(title,reward);
-    const actions=document.createElement("div");actions.className="custom-actions";
-    const claim=document.createElement("button");claim.className="primary";claim.textContent=task.done?"Done ✓":"Claim";claim.disabled=task.done;claim.onclick=()=>claimCustomTask(task.id);
-    const del=document.createElement("button");del.className="secondary danger";del.textContent="✕";del.setAttribute("aria-label","Delete "+task.name);del.onclick=()=>deleteCustomTask(task.id);
-    actions.append(claim,del);row.append(info,actions);list.append(row);
+ const list=document.getElementById("customTaskList");
+ list.replaceChildren();
+ document.getElementById("customCount").textContent=customTasks.length+" TASKS";
+
+ if(!customTasks.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="No custom tasks yet. Create your first mission!";
+  list.append(empty);
+  return;
+ }
+
+ customTasks.forEach(task=>{
+  const row=document.createElement("div");
+  row.className="custom-task";
+
+  const info=document.createElement("div");
+  info.className="quest-info";
+
+  const title=document.createElement("div");
+  title.className="quest-title";
+  title.textContent=task.name;
+
+  const reward=document.createElement("div");
+  reward.className="reward";
+  reward.textContent="+"+task.xp+" XP";
+
+  info.append(title,reward);
+
+  const actions=document.createElement("div");
+  actions.className="custom-actions";
+
+  const claim=document.createElement("button");
+  claim.className="primary";
+  claim.textContent=task.done?"Done ✓":"Claim";
+  claim.disabled=task.done;
+  claim.onclick=()=>claimCustomTask(task.id);
+
+  const del=document.createElement("button");
+  del.className="secondary danger";
+  del.textContent="✕";
+  del.setAttribute("aria-label","Delete "+task.name);
+  del.onclick=()=>deleteCustomTask(task.id);
+
+  actions.append(claim,del);
+  row.append(info,actions);
+  list.append(row);
+ });
+}
+
+/* SKILL TREE RENDERING */
+function renderSkills(){
+ document.getElementById("skillPoints").textContent=availableSkillPoints();
+ document.getElementById("skillPointsSpent").textContent=
+  spentSkillPoints+" spent · "+totalSkillPoints()+" earned in total";
+
+ const branches=document.getElementById("skillBranches");
+ branches.replaceChildren();
+
+ SKILL_BRANCHES.forEach(branch=>{
+  const card=document.createElement("div");
+  card.className="card skill-branch";
+
+  const heading=document.createElement("div");
+  heading.className="branch-heading";
+
+  const icon=document.createElement("div");
+  icon.className="branch-icon";
+  icon.textContent=branch.icon;
+
+  const info=document.createElement("div");
+  info.className="quest-info";
+
+  const name=document.createElement("h3");
+  name.textContent=branch.name;
+
+  const desc=document.createElement("div");
+  desc.className="subtitle";
+  desc.textContent=branch.description;
+
+  info.append(name,desc);
+  heading.append(icon,info);
+  card.append(heading);
+
+  branch.upgrades.forEach(upgrade=>{
+   const unlocked=unlockedSkills.includes(upgrade.id);
+   const row=document.createElement("div");
+   row.className="skill-node";
+
+   const details=document.createElement("div");
+   details.className="skill-node-info";
+
+   const title=document.createElement("div");
+   title.className="skill-node-name";
+   title.textContent=upgrade.name;
+
+   const description=document.createElement("div");
+   description.className="skill-node-desc";
+   description.textContent=upgrade.desc;
+
+   details.append(title,description);
+
+   const button=document.createElement("button");
+   button.className=unlocked?"secondary":"primary";
+
+   if(unlocked){
+    button.textContent="UNLOCKED ✓";
+    button.disabled=true;
+   }else{
+    button.textContent=upgrade.cost+" POINT";
+    button.disabled=availableSkillPoints()<upgrade.cost;
+    button.onclick=()=>unlockSkill(upgrade);
+   }
+
+   row.append(details,button);
+   card.append(row);
   });
+
+  branches.append(card);
+ });
+ renderPacks();
+}
+
+function unlockSkill(upgrade){
+ if(unlockedSkills.includes(upgrade.id))return;
+ if(!spendSkillPoints(upgrade.cost)){
+  showToast("Not enough Skill Points!");
+  return;
+ }
+ unlockedSkills.push(upgrade.id);
+ saveSkills();
+ renderSkills();
+ showToast(upgrade.name+" unlocked!");
+}
+
+/* WORKOUT PACK STORE */
+function renderPacks(){
+ const list=document.getElementById("workoutPacks");
+ list.replaceChildren();
+
+ WORKOUT_PACKS.forEach(pack=>{
+  const unlocked=unlockedPacks.includes(pack.id);
+  const card=document.createElement("div");
+  card.className="card pack-card";
+
+  const icon=document.createElement("div");
+  icon.className="pack-icon";
+  icon.textContent=pack.icon;
+
+  const info=document.createElement("div");
+  info.className="pack-info";
+
+  const name=document.createElement("div");
+  name.className="pack-name";
+  name.textContent=pack.name;
+
+  const desc=document.createElement("div");
+  desc.className="pack-desc";
+  desc.textContent=pack.desc;
+
+  const cost=document.createElement("div");
+  cost.className="pack-cost";
+  cost.textContent=unlocked?"UNLOCKED · "+pack.quests.length+" NEW QUESTS":pack.cost+" SKILL POINTS";
+
+  info.append(name,desc,cost);
+
+  const button=document.createElement("button");
+  button.className=unlocked?"secondary":"primary";
+
+  if(unlocked){
+   button.textContent="OWNED ✓";
+   button.disabled=true;
+  }else{
+   button.textContent="UNLOCK";
+   button.disabled=availableSkillPoints()<pack.cost;
+   button.onclick=()=>unlockPack(pack);
+  }
+
+  card.append(icon,info,button);
+  list.append(card);
+ });
+}
+
+function unlockPack(pack){
+ if(unlockedPacks.includes(pack.id))return;
+
+ if(!spendSkillPoints(pack.cost)){
+  showToast("Not enough Skill Points!");
+  return;
+ }
+
+ unlockedPacks.push(pack.id);
+ saveSkills();
+ update();
+ showToast(pack.name+" unlocked! New quests added.");
 }
 
 /* PROFILE */
 document.getElementById("customForm").addEventListener("submit",addCustomTask);
+
 document.getElementById("saveUsername").addEventListener("click",()=>{
-  const name=document.getElementById("usernameInput").value.trim();
-  if(!name){showToast("Enter a username.");return}
-  username=name.slice(0,18);saveUsername();update();showToast("Username saved!");
+ const name=document.getElementById("usernameInput").value.trim();
+ if(!name){showToast("Enter a username.");return}
+ username=name.slice(0,18);
+ saveUsername();
+ update();
+ showToast("Username saved!");
 });
 
 /* LEVEL UP */
 function checkLevelUp(oldLevel){
-  if(getLevel()>oldLevel)showToast("LEVEL UP! You reached level "+getLevel()+"!");
+ if(getLevel()>oldLevel){
+  const gained=getLevel()-oldLevel;
+  showToast("LEVEL UP! +"+gained+" SKILL POINT"+(gained===1?"":"S")+"!");
+ }
 }
 
 /* BODY TRACKER */
@@ -417,174 +839,273 @@ let detectorLoading=false;
 let lastRepTime=0;
 
 function setExercise(value){
-  if(sessionActive||cameraStream){showToast("Stop the current session first.");return}
-  exercise=value;reps=0;phase="ready";repDisplay.textContent="0";
-  document.getElementById("pushupChoice").classList.toggle("selected",value==="pushup");
-  document.getElementById("situpChoice").classList.toggle("selected",value==="situp");
-  statusDisplay.textContent=value==="pushup"?"Side view: keep your shoulders, elbows and wrists visible.":"Side view: keep your shoulders, hips and knees visible.";
+ if(sessionActive||cameraStream){
+  showToast("Stop the current session first.");
+  return;
+ }
+ exercise=value;
+ reps=0;
+ phase="ready";
+ repDisplay.textContent="0";
+
+ document.getElementById("pushupChoice").classList.toggle("selected",value==="pushup");
+ document.getElementById("situpChoice").classList.toggle("selected",value==="situp");
+
+ statusDisplay.textContent=value==="pushup"
+  ?"Side view: keep your shoulders, elbows and wrists visible."
+  :"Side view: keep your shoulders, hips and knees visible.";
 }
+
 document.getElementById("pushupChoice").onclick=()=>setExercise("pushup");
 document.getElementById("situpChoice").onclick=()=>setExercise("situp");
 
 function angle(a,b,c){
-  const radians=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
-  let degrees=Math.abs(radians*180/Math.PI);
-  if(degrees>180)degrees=360-degrees;
-  return degrees;
+ const radians=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
+ let degrees=Math.abs(radians*180/Math.PI);
+ if(degrees>180)degrees=360-degrees;
+ return degrees;
 }
 
 function getVisiblePoint(landmarks,index){
-  const p=landmarks[index];
-  return p&&((p.visibility??1)>.45)?p:null;
+ const p=landmarks[index];
+ return p&&((p.visibility??1)>.45)?p:null;
 }
 
 function getBestSide(landmarks){
-  const sides=[
-    {shoulder:11,elbow:13,wrist:15,hip:23,knee:25},
-    {shoulder:12,elbow:14,wrist:16,hip:24,knee:26}
-  ];
-  let best=null,bestScore=-1;
-  for(const s of sides){
-    const ids=[s.shoulder,s.elbow,s.wrist,s.hip,s.knee];
-    const points=ids.map(i=>getVisiblePoint(landmarks,i));
-    const score=points.reduce((sum,p)=>sum+(p?(p.visibility??1):0),0);
-    if(score>bestScore){bestScore=score;best={s,points}}
-  }
-  return bestScore>=2.7?best:null;
+ const sides=[
+  {shoulder:11,elbow:13,wrist:15,hip:23,knee:25},
+  {shoulder:12,elbow:14,wrist:16,hip:24,knee:26}
+ ];
+ let best=null,bestScore=-1;
+
+ for(const s of sides){
+  const ids=[s.shoulder,s.elbow,s.wrist,s.hip,s.knee];
+  const points=ids.map(i=>getVisiblePoint(landmarks,i));
+  const score=points.reduce((sum,p)=>sum+(p?(p.visibility??1):0),0);
+  if(score>bestScore){bestScore=score;best={s,points}}
+ }
+ return bestScore>=2.7?best:null;
 }
 
 async function loadPoseDetector(){
-  if(landmarker)return landmarker;
-  if(detectorLoading)throw new Error("The pose detector is still loading.");
-  detectorLoading=true;
+ if(landmarker)return landmarker;
+ if(detectorLoading)throw new Error("The pose detector is still loading.");
+
+ detectorLoading=true;
+ try{
+  const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+  const files=await vision.FilesetResolver.forVisionTasks(
+   "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
+
   try{
-    const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
-    const files=await vision.FilesetResolver.forVisionTasks(
-      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-    );
-    landmarker=await vision.PoseLandmarker.createFromOptions(files,{
-      baseOptions:{
-        modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-        delegate:"GPU"
-      },
-      runningMode:"VIDEO",
-      numPoses:1
-    });
-    return landmarker;
-  }catch(error){
-    landmarker=null;
-    throw error;
-  }finally{detectorLoading=false}
+   landmarker=await vision.PoseLandmarker.createFromOptions(files,{
+    baseOptions:{
+     modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+     delegate:"GPU"
+    },
+    runningMode:"VIDEO",
+    numPoses:1
+   });
+  }catch(gpuError){
+   landmarker=await vision.PoseLandmarker.createFromOptions(files,{
+    baseOptions:{
+     modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+     delegate:"CPU"
+    },
+    runningMode:"VIDEO",
+    numPoses:1
+   });
+  }
+  return landmarker;
+ }catch(error){
+  landmarker=null;
+  throw error;
+ }finally{
+  detectorLoading=false;
+ }
 }
 
 async function startTracking(){
-  if(cameraStream)return;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    showToast("Camera access needs a supported secure browser.");return;
-  }
+ if(cameraStream)return;
+
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  showToast("Camera access needs a supported secure browser.");
+  return;
+ }
+
+ startButton.disabled=true;
+ statusDisplay.textContent="Requesting camera permission...";
+
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}
+  });
+
+  video.srcObject=cameraStream;
+  await video.play();
+  placeholder.style.display="none";
+
+  statusDisplay.textContent="Loading on-device pose detection...";
+  await loadPoseDetector();
+
+  reps=0;
+  phase="ready";
+  sessionClaimed=false;
+  sessionActive=true;
+  lastRepTime=0;
+  lastVideoTime=-1;
+
+  repDisplay.textContent="0";
+  sessionInfo.textContent="Session active. Finish when you're ready to claim XP.";
   startButton.disabled=true;
-  statusDisplay.textContent="Requesting camera permission...";
-  try{
-    cameraStream=await navigator.mediaDevices.getUserMedia({
-      audio:false,
-      video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}
-    });
-    video.srcObject=cameraStream;
-    await video.play();
-    placeholder.style.display="none";
-    statusDisplay.textContent="Loading on-device pose detection...";
-    await loadPoseDetector();
-    reps=0;phase="ready";sessionClaimed=false;sessionActive=true;lastRepTime=0;
-    repDisplay.textContent="0";
-    sessionInfo.textContent="Session active. Finish when you're ready to claim XP.";
-    startButton.disabled=true;stopButton.disabled=false;finishButton.disabled=false;
-    statusDisplay.textContent="Get into position. Waiting for your movement.";
-    detectLoop();
-  }catch(error){
-    stopTracking(false);
-    console.error(error);
-    statusDisplay.textContent="Could not start. Check camera permission and internet connection.";
-    showToast("Camera or pose detector could not start.");
-  }finally{
-    startButton.disabled=false;
-  }
+  stopButton.disabled=false;
+  finishButton.disabled=false;
+  statusDisplay.textContent="Get into position. Waiting for your movement.";
+
+  detectLoop();
+ }catch(error){
+  stopTracking(false);
+  console.error(error);
+  statusDisplay.textContent="Could not start. Check camera permission and internet connection.";
+  showToast("Camera or pose detector could not start.");
+ }finally{
+  startButton.disabled=false;
+ }
 }
 
 function detectLoop(){
-  if(!cameraStream||!landmarker||video.readyState<2)return;
-  if(video.currentTime!==lastVideoTime){
-    lastVideoTime=video.currentTime;
-    try{
-      const result=landmarker.detectForVideo(video,performance.now());
-      if(result.landmarks&&result.landmarks.length){
-        processPose(result.landmarks[0]);
-      }else{
-        statusDisplay.textContent="Body not detected. Move into the camera view.";
-      }
-    }catch(error){console.error(error)}
-  }
+ if(!cameraStream||!landmarker)return;
+
+ if(video.readyState<2){
   animationFrame=requestAnimationFrame(detectLoop);
+  return;
+ }
+
+ if(video.currentTime!==lastVideoTime){
+  lastVideoTime=video.currentTime;
+  try{
+   const result=landmarker.detectForVideo(video,performance.now());
+   if(result.landmarks&&result.landmarks.length){
+    processPose(result.landmarks[0]);
+   }else{
+    statusDisplay.textContent="Body not detected. Move into the camera view.";
+   }
+  }catch(error){console.error(error)}
+ }
+
+ animationFrame=requestAnimationFrame(detectLoop);
 }
 
 function processPose(landmarks){
-  const chosen=getBestSide(landmarks);
-  if(!chosen){statusDisplay.textContent="Move sideways so your body is visible.";return}
-  const s=chosen.s;
-  let movementAngle;
-  if(exercise==="pushup"){
-    const shoulder=getVisiblePoint(landmarks,s.shoulder);
-    const elbow=getVisiblePoint(landmarks,s.elbow);
-    const wrist=getVisiblePoint(landmarks,s.wrist);
-    if(!shoulder||!elbow||!wrist){statusDisplay.textContent="Keep your arm visible.";return}
-    movementAngle=angle(shoulder,elbow,wrist);
-    if(movementAngle<95){phase="down";statusDisplay.textContent="Good! Now return to the starting position."}
-    else if(movementAngle>155&&phase==="down"){countRep();phase="ready";statusDisplay.textContent="Rep counted! Keep a comfortable pace."}
-    else if(phase==="ready"){statusDisplay.textContent="Ready. Lower with control."}
-  }else{
-    const shoulder=getVisiblePoint(landmarks,s.shoulder);
-    const hip=getVisiblePoint(landmarks,s.hip);
-    const knee=getVisiblePoint(landmarks,s.knee);
-    if(!shoulder||!hip||!knee){statusDisplay.textContent="Keep your upper body and knees visible.";return}
-    movementAngle=angle(shoulder,hip,knee);
-    if(movementAngle<85){phase="up";statusDisplay.textContent="Good! Return to your starting position."}
-    else if(movementAngle>135&&phase==="up"){countRep();phase="ready";statusDisplay.textContent="Rep counted! Keep a comfortable pace."}
-    else if(phase==="ready"){statusDisplay.textContent="Ready. Sit up with control."}
+ const chosen=getBestSide(landmarks);
+ if(!chosen){
+  statusDisplay.textContent="Move sideways so your body is visible.";
+  return;
+ }
+
+ const s=chosen.s;
+ let movementAngle;
+
+ if(exercise==="pushup"){
+  const shoulder=getVisiblePoint(landmarks,s.shoulder);
+  const elbow=getVisiblePoint(landmarks,s.elbow);
+  const wrist=getVisiblePoint(landmarks,s.wrist);
+
+  if(!shoulder||!elbow||!wrist){
+   statusDisplay.textContent="Keep your arm visible.";
+   return;
   }
+
+  movementAngle=angle(shoulder,elbow,wrist);
+
+  if(movementAngle<95){
+   phase="down";
+   statusDisplay.textContent="Good! Now return to the starting position.";
+  }else if(movementAngle>155&&phase==="down"){
+   countRep();
+   phase="ready";
+   statusDisplay.textContent="Rep counted! Keep a comfortable pace.";
+  }else if(phase==="ready"){
+   statusDisplay.textContent="Ready. Lower with control.";
+  }
+ }else{
+  const shoulder=getVisiblePoint(landmarks,s.shoulder);
+  const hip=getVisiblePoint(landmarks,s.hip);
+  const knee=getVisiblePoint(landmarks,s.knee);
+
+  if(!shoulder||!hip||!knee){
+   statusDisplay.textContent="Keep your upper body and knees visible.";
+   return;
+  }
+
+  movementAngle=angle(shoulder,hip,knee);
+
+  if(movementAngle<85){
+   phase="up";
+   statusDisplay.textContent="Good! Return to your starting position.";
+  }else if(movementAngle>135&&phase==="up"){
+   countRep();
+   phase="ready";
+   statusDisplay.textContent="Rep counted! Keep a comfortable pace.";
+  }else if(phase==="ready"){
+   statusDisplay.textContent="Ready. Sit up with control.";
+  }
+ }
 }
 
 function countRep(){
-  const now=Date.now();
-  if(now-lastRepTime<700)return;
-  lastRepTime=now;reps++;
-  repDisplay.textContent=String(reps);
-  sessionInfo.textContent=reps+" reps detected. Session reward: up to "+Math.min(reps*5,100)+" XP.";
+ const now=Date.now();
+ if(now-lastRepTime<700)return;
+
+ lastRepTime=now;
+ reps++;
+ repDisplay.textContent=String(reps);
+ sessionInfo.textContent=reps+" reps detected. Session reward: up to "+Math.min(reps*5,100)+" XP.";
 }
 
 function stopTracking(showMessage=true){
-  if(animationFrame)cancelAnimationFrame(animationFrame);
-  animationFrame=null;
-  if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
-  video.srcObject=null;placeholder.style.display="grid";
-  stopButton.disabled=true;startButton.disabled=false;
-  if(showMessage)statusDisplay.textContent="Camera stopped.";
-  if(!sessionActive)finishButton.disabled=true;
+ if(animationFrame)cancelAnimationFrame(animationFrame);
+ animationFrame=null;
+
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+
+ video.srcObject=null;
+ placeholder.style.display="grid";
+ stopButton.disabled=true;
+ startButton.disabled=false;
+
+ if(showMessage)statusDisplay.textContent="Camera stopped.";
+ if(!sessionActive)finishButton.disabled=true;
 }
 
 function finishSession(){
-  if(!sessionActive||sessionClaimed)return;
-  sessionClaimed=true;sessionActive=false;
-  stopTracking(false);
-  const reward=Math.min(reps*5,100);
-  if(reward>0){
-    const oldLevel=getLevel();xp+=reward;saveProgress();checkLevelUp(oldLevel);
-    showToast("Session complete! +"+reward+" XP");
-  }else{
-    showToast("No reps detected. No XP awarded.");
-  }
-  sessionInfo.textContent="Last session: "+reps+" reps. "+reward+" XP awarded.";
-  statusDisplay.textContent="Session finished. Great work!";
-  finishButton.disabled=true;
-  update();
+ if(!sessionActive||sessionClaimed)return;
+
+ sessionClaimed=true;
+ sessionActive=false;
+ stopTracking(false);
+
+ const reward=Math.min(reps*5,100);
+
+ if(reward>0){
+  const oldLevel=getLevel();
+  xp+=reward;
+  saveProgress();
+  checkLevelUp(oldLevel);
+  showToast("Session complete! +"+reward+" XP");
+ }else{
+  showToast("No reps detected. No XP awarded.");
+ }
+
+ sessionInfo.textContent="Last session: "+reps+" reps. "+reward+" XP awarded.";
+ statusDisplay.textContent="Session finished. Great work!";
+ finishButton.disabled=true;
+ update();
 }
 
 startButton.addEventListener("click",startTracking);
@@ -593,25 +1114,31 @@ finishButton.addEventListener("click",finishSession);
 
 /* MAIN UPDATE */
 function update(){
-  const level=getLevel(),progress=getProgress();
-  const total=completed.length+customTasks.filter(t=>t.done).length;
-  document.getElementById("homeUsername").textContent=username;
-  document.getElementById("profileUsername").textContent=username;
-  document.getElementById("homeLevel").textContent="LEVEL "+level;
-  document.getElementById("levelStat").textContent=level;
-  document.getElementById("profileLevel").textContent="LEVEL "+level;
-  document.getElementById("xpText").textContent=progress+" / 500 XP";
-  document.getElementById("xpBar").style.width=(progress/500*100)+"%";
-  document.getElementById("totalXP").textContent=xp+" TOTAL XP";
-  document.getElementById("nextLevel").textContent=(500-progress)+" XP TO NEXT LEVEL";
-  document.getElementById("completed").textContent=total;
-  document.getElementById("profileCompleted").textContent=total;
-  document.getElementById("profileXP").textContent=xp;
-  document.getElementById("rankYourXP").textContent="You have "+xp+" XP.";
-  document.getElementById("rankYourLevel").textContent="You are level "+level+".";
-  document.getElementById("usernameInput").value=username;
-  renderDaily();renderCustom();
+ const level=getLevel();
+ const progress=getProgress();
+ const total=completed.length+customTasks.filter(t=>t.done).length;
+
+ document.getElementById("homeUsername").textContent=username;
+ document.getElementById("profileUsername").textContent=username;
+ document.getElementById("homeLevel").textContent="LEVEL "+level;
+ document.getElementById("levelStat").textContent=level;
+ document.getElementById("profileLevel").textContent="LEVEL "+level;
+ document.getElementById("xpText").textContent=progress+" / 500 XP";
+ document.getElementById("xpBar").style.width=(progress/500*100)+"%";
+ document.getElementById("totalXP").textContent=xp+" TOTAL XP";
+ document.getElementById("nextLevel").textContent=(500-progress)+" XP TO NEXT LEVEL";
+ document.getElementById("completed").textContent=total;
+ document.getElementById("profileCompleted").textContent=total;
+ document.getElementById("profileXP").textContent=xp;
+ document.getElementById("rankYourXP").textContent="You have "+xp+" XP.";
+ document.getElementById("rankYourLevel").textContent="You are level "+level+".";
+ document.getElementById("usernameInput").value=username;
+
+ renderDaily();
+ renderCustom();
+ renderSkills();
 }
+
 update();
 </script>
 </body>
