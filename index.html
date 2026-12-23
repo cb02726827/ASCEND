@@ -3,249 +3,206 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09091c">
-<title>VYTRIX | Level Up Your Life</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b20">
+<title>Vytrix | Level Up Your Life</title>
 <style>
 :root{
- --bg:#09091c;--panel:#151632;--panel2:#1d2045;
- --purple:#9665ff;--violet:#bd8cff;--pink:#e18bff;
- --text:#f5f1ff;--muted:#aaa6c9;--border:rgba(174,135,255,.2);
- --green:#5be2b0;
+ --bg:#090b20;--panel:#141936;--panel2:#1b2247;
+ --purple:#9865ff;--violet:#7044dc;--blue:#4c83ff;
+ --cyan:#62d9ff;--text:#f5f4ff;--muted:#a1a8c9;
+ --border:rgba(157,125,255,.22);--green:#55dfa8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#29245c,transparent 55%),var(--bg);
+ background:radial-gradient(ellipse at top,#25265c,transparent 55%),var(--bg);
  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- padding-bottom:95px
+ min-height:100vh;padding-bottom:100px
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 header{max-width:760px;margin:auto;padding:27px 20px 12px}
 .logo{
  font-size:30px;font-weight:950;letter-spacing:5px;
- background:linear-gradient(90deg,#fff,#d4aaff,#9261ff);
+ background:linear-gradient(90deg,#fff,#c9aaff,#777bff);
  -webkit-background-clip:text;color:transparent
 }
 .tagline{font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:5px}
 main{max-width:760px;margin:auto;padding:12px 17px 30px}
-.screen{display:none;animation:appear .25s ease}
+.screen{display:none;animation:appear .22s ease}
 .screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-h2{font-size:22px;margin:17px 0 13px}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:15px 0}
 h3{font-size:16px}
-.subtitle{color:var(--muted);font-size:12px;line-height:1.55;margin-top:6px}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.55;margin-top:6px}
 .card{
- background:linear-gradient(145deg,#1b1c40,#11132b);
- border:1px solid var(--border);border-radius:19px;
- padding:18px;margin-bottom:14px;box-shadow:0 12px 35px #0002
+ background:linear-gradient(145deg,#1b2248,#111731);
+ border:1px solid var(--border);border-radius:19px;padding:17px;
+ margin-bottom:14px;box-shadow:0 12px 35px #0002
 }
 .hero{
- background:radial-gradient(circle at 90% 5%,#8d58ff44,transparent 43%),
- linear-gradient(145deg,#30265e,#171832)
+ background:radial-gradient(circle at 90% 10%,#8652df55,transparent 45%),
+ linear-gradient(145deg,#302568,#171d43)
 }
 .player-top{display:flex;align-items:center;gap:12px}
 .avatar,.profile-avatar{
- display:grid;place-items:center;background:linear-gradient(135deg,#7545e8,#d08aff);
- box-shadow:0 0 25px #9865ff55
+ display:grid;place-items:center;background:linear-gradient(135deg,#7544dc,#b17bff);
+ box-shadow:0 0 25px #9662ff55
 }
-.avatar{width:53px;height:53px;border-radius:16px;font-size:25px}
+.avatar{width:52px;height:52px;border-radius:16px;font-size:25px}
 .player-name{flex:1;min-width:0}
-.player-name h2{margin:0;font-size:20px;overflow-wrap:anywhere}
-.level-pill{
- border:1px solid #c59aff66;background:#9865ff22;color:#d9bdff;
- padding:8px 11px;border-radius:12px;font-size:11px;font-weight:850
-}
-.xp-details{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin:20px 0 9px}
-.progress-track{height:11px;border-radius:20px;background:#09091c;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8551ff,#d69aff);transition:width .4s}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:16px}
-.stat{background:#171832;border:1px solid var(--border);border-radius:15px;padding:15px}
-.stat-label{color:var(--muted);font-size:10px;letter-spacing:1px}
+.player-name h2{margin:0;font-size:20px}
+.level-pill{padding:8px 10px;border-radius:11px;background:#a176ff25;color:#d1b7ff;font-size:11px;font-weight:850}
+.xp-details{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin:20px 0 8px}
+.progress-track{height:10px;background:#090d23;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7950e8,#b68cff);border-radius:20px;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
+.stat{background:#171e3d;border:1px solid var(--border);border-radius:15px;padding:14px}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:1px}
 .stat-number{font-size:25px;font-weight:900;margin-top:7px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}
-.section-heading h2{margin:0}
-.section-heading span{font-size:10px;color:var(--violet);letter-spacing:2px}
-.quest,.task-row,.workout-row{
- display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)
+.heading{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.heading h2{margin:0}
+.heading span{font-size:10px;color:#c3a3ff;letter-spacing:1.5px}
+.quest,.task-row,.history-row,.record-row{
+ display:flex;align-items:center;gap:11px;padding:13px 0;
+ border-bottom:1px solid var(--border)
 }
-.quest:last-child,.task-row:last-child,.workout-row:last-child{border-bottom:0}
-.quest-icon{
- width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
- background:#9765ff20;font-size:20px;flex-shrink:0
-}
+.quest:last-child,.task-row:last-child,.history-row:last-child,.record-row:last-child{border:0}
+.quest-icon{width:42px;height:42px;display:grid;place-items:center;background:#8b5cf626;border-radius:13px;font-size:20px}
 .quest-info{flex:1;min-width:0}
 .quest-title{font-size:13px;font-weight:800;overflow-wrap:anywhere}
-.reward{color:var(--violet);font-size:11px;font-weight:800;margin-top:5px}
+.reward{font-size:11px;color:#c1a1ff;margin-top:5px;font-weight:750}
 .primary{
- background:linear-gradient(100deg,#7547e8,#b879ff);color:white;border:0;
+ background:linear-gradient(100deg,#7044dc,#a36bff);color:white;border:0;
  border-radius:10px;padding:10px 13px;font-size:11px;font-weight:850
 }
-.primary:disabled{background:#34334f;color:#9995b4;cursor:default}
-.secondary{
- background:transparent;border:1px solid var(--border);color:#d0b2ff;
- border-radius:9px;padding:9px 11px;font-size:11px
-}
+.primary:disabled{background:#303653;color:#9098b7;cursor:default}
+.secondary{background:#ffffff08;border:1px solid var(--border);color:#d1b7ff;border-radius:9px;padding:9px 11px;font-size:11px}
 .danger{color:#ff9baf;border-color:#ff9baf44}
-.custom-form,.profile-edit{display:grid;gap:10px;margin-top:14px}
-.custom-form input,.search-input{
- width:100%;background:#0c0d23;border:1px solid var(--border);
- color:white;border-radius:11px;padding:13px;outline:none;font-size:13px
+.form{display:grid;gap:10px;margin-top:15px}
+.form label{font-size:11px;color:var(--muted)}
+.form input,.search-input{
+ width:100%;padding:13px;background:#0c122a;border:1px solid var(--border);
+ color:white;border-radius:11px;outline:none;font-size:13px
 }
-.custom-form label,.profile-edit label{color:var(--muted);font-size:10px}
-.custom-form input:focus,.search-input:focus{border-color:var(--violet)}
-.custom-actions{display:flex;gap:6px}
-.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}
-.rank-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
-.rank-left{display:flex;align-items:center;gap:12px}
-.rank-number{font-size:20px;width:28px;text-align:center}
-.rank-xp{color:var(--violet);font-size:12px;font-weight:800}
-.demo-note{color:var(--muted);font-size:11px;text-align:center;margin-top:12px;line-height:1.5}
-.profile-avatar{width:78px;height:78px;margin:5px auto 15px;border-radius:24px;font-size:38px}
-.profile-center{text-align:center}
-.profile-center h2{margin:0}
+.form input:focus,.search-input:focus{border-color:var(--purple)}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 .bottom-nav{
- position:fixed;z-index:10;bottom:0;left:0;width:100%;display:grid;
- grid-template-columns:repeat(5,1fr);background:#0b0b20ed;
- backdrop-filter:blur(18px);border-top:1px solid var(--border);
- padding:11px 4px max(14px,env(safe-area-inset-bottom))
+ position:fixed;z-index:10;bottom:0;left:0;width:100%;
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ background:#0b1025ed;backdrop-filter:blur(18px);
+ border-top:1px solid var(--border);
+ padding:10px 2px max(14px,env(safe-area-inset-bottom))
 }
-.nav-button{background:transparent;border:0;color:var(--muted);display:grid;justify-items:center;gap:5px;font-size:9px;font-weight:750}
-.nav-icon{font-size:19px}
-.nav-button.active{color:#d0a5ff}
+.nav-button{
+ border:0;background:none;color:var(--muted);display:grid;
+ justify-items:center;gap:4px;font-size:9px;font-weight:750
+}
+.nav-icon{font-size:18px}
+.nav-button.active{color:#c5a5ff}
 .toast{
- position:fixed;z-index:20;bottom:95px;left:50%;transform:translateX(-50%);
- background:#30245a;border:1px solid #b78aff88;color:white;
- padding:12px 18px;border-radius:12px;font-size:12px;display:none;
+ position:fixed;z-index:30;bottom:100px;left:50%;transform:translateX(-50%);
+ display:none;background:#292454;border:1px solid #a67cff88;
+ padding:12px 17px;border-radius:12px;font-size:12px;
  max-width:90%;text-align:center
 }
-/* SKILL TREE */
-.skill-points{
- display:flex;justify-content:space-between;align-items:center;
- background:#241b49;border:1px solid #a77aff55;border-radius:13px;padding:14px;margin-bottom:15px
+.pill-row{display:flex;gap:7px;overflow:auto;margin:13px 0}
+.pill{
+ flex:1;min-width:65px;border:1px solid var(--border);border-radius:10px;
+ background:#101733;color:var(--muted);padding:10px 7px;font-size:11px
 }
-.skill-points strong{font-size:20px;color:#d5b5ff}
-.skill-branch{margin-bottom:14px}
-.branch-title{display:flex;align-items:center;gap:9px;margin-bottom:12px}
-.branch-icon{font-size:22px}
-.skill-node{
- background:#11132d;border:1px solid var(--border);border-radius:14px;
- padding:14px;margin-top:9px
-}
-.skill-node.unlocked{border-color:#a477ff88;background:#27204a}
-.skill-node.locked{opacity:.75}
-.node-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.node-status{font-size:9px;color:var(--violet);font-weight:900;letter-spacing:1px}
-.skill-node p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 10px}
-.tag{font-size:9px;padding:5px 8px;border-radius:20px;background:#9a6bff22;color:#d4b5ff}
-/* TRACKER */
-.tracker-video-wrap{
- position:relative;background:#03030c;border:1px solid var(--border);
- border-radius:16px;overflow:hidden;aspect-ratio:4/3;margin-top:14px
-}
-#cameraVideo{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
-.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;font-size:13px}
-.tracker-count{text-align:center;font-size:65px;font-weight:950;color:#d1a5ff;line-height:1.1;margin:15px 0 5px}
+.pill.selected{background:#7044dc55;color:white;border-color:#a77cff}
+.chart-wrap{width:100%;margin-top:12px}
+.chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-label{font-size:10px;fill:#aab2d0}
+.chart-grid{stroke:#ffffff18;stroke-width:1}
+.chart-line{fill:none;stroke:#b18aff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{fill:#d5b9ff;stroke:#6f48cf;stroke-width:2}
+.bar-row{display:flex;align-items:end;gap:7px;height:105px;margin-top:12px}
+.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+.bar{width:75%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(#b18aff,#6743ca)}
+.bar-label{font-size:9px;color:var(--muted)}
+.focus-line{height:8px;background:#303653;border-radius:20px;overflow:hidden;margin:7px 0 13px}
+.focus-fill{height:100%;border-radius:20px}
+.tracker-video-wrap{position:relative;aspect-ratio:4/3;background:#030714;border-radius:15px;overflow:hidden;margin-top:14px}
+#cameraVideo{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);font-size:13px}
+.exercise-select{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.exercise-option{padding:13px 7px;border-radius:12px;background:#0e1530;border:1px solid var(--border);color:var(--muted);font-weight:800}
+.exercise-option.selected{border-color:#a67aff;color:#d5baff;background:#8c5aff25}
+.tracker-count{text-align:center;font-size:62px;font-weight:950;color:#c2a0ff;margin:14px 0 3px}
 .tracker-status{text-align:center;color:var(--muted);font-size:12px;min-height:20px}
 .tracker-buttons{display:flex;gap:9px;margin-top:14px}
 .tracker-buttons button{flex:1}
-.exercise-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.exercise-option{padding:14px 8px;background:#0c0d23;color:var(--muted);border:1px solid var(--border);border-radius:12px;font-weight:800}
-.exercise-option.selected{color:#d5b5ff;border-color:#a77aff;background:#9a6bff20}
-.camera-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.skill-card{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.skill-icon{width:43px;height:43px;border-radius:13px;background:#8859ff26;display:grid;place-items:center;font-size:21px}
+.skill-info{flex:1;min-width:0}
+.skill-info strong{font-size:13px}
+.skill-info p{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.locked{opacity:.7}
+.workout-card{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;background:#101832}
+.workout-card h3{display:flex;justify-content:space-between;gap:8px}
+.workout-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
+.tag{font-size:10px;color:#d0b4ff}
+.rank-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.profile-avatar{width:75px;height:75px;border-radius:23px;margin:5px auto 14px;font-size:36px}
+.profile-center{text-align:center}
+.profile-edit{display:grid;gap:10px;margin-top:18px;text-align:left}
 @media(min-width:600px){main{padding-top:20px}header{padding-top:35px}}
 </style>
 </head>
-
 <body>
 <header>
- <div class="logo">VYTRIX</div>
- <div class="tagline">TRAIN SMARTER. LEVEL HIGHER.</div>
+ <div class="logo">VYT RIX</div>
+ <div class="tagline">LEVEL UP YOUR LIFE</div>
 </header>
 
 <main>
-<!-- HOME -->
 <section id="home" class="screen active">
  <div class="card hero">
   <div class="player-top">
-   <div class="avatar">✦</div>
-   <div class="player-name">
-    <h2 id="homeUsername">VYTRIX PLAYER</h2>
-    <div class="subtitle">Your next level starts here.</div>
-   </div>
+   <div class="avatar">⚡</div>
+   <div class="player-name"><h2 id="homeUsername">ASCENDER</h2><div class="subtitle">Your journey starts here.</div></div>
    <div class="level-pill" id="homeLevel">LEVEL 1</div>
   </div>
   <div class="xp-details"><span>EXPERIENCE</span><span id="xpText">0 / 500 XP</span></div>
   <div class="progress-track"><div class="progress-fill" id="xpBar"></div></div>
   <div class="xp-details"><span id="totalXP">0 TOTAL XP</span><span id="nextLevel">500 XP TO NEXT LEVEL</span></div>
  </div>
-
  <div class="stats">
   <div class="stat"><div class="stat-label">QUESTS COMPLETED</div><div class="stat-number" id="completed">0</div></div>
-  <div class="stat"><div class="stat-label">SKILL POINTS</div><div class="stat-number" id="homePoints">0</div></div>
+  <div class="stat"><div class="stat-label">SKILL POINTS</div><div class="stat-number" id="homeSkillPoints">0</div></div>
  </div>
-
- <div class="section-heading"><h2>Today's Missions</h2><span>DAILY QUESTS</span></div>
+ <div class="heading"><h2>Daily Missions</h2><span>YOUR QUESTS</span></div>
  <div class="card" id="homeQuestList"></div>
-
- <div class="section-heading"><h2>Your Journey</h2><span>KEEP CLIMBING</span></div>
  <div class="card">
-  <h3>Every level unlocks potential.</h3>
-  <div class="subtitle">Complete quests, earn XP, gain skill points, and unlock new workout paths.</div>
-  <button class="primary" style="margin-top:13px" onclick="showScreen('skills')">EXPLORE SKILL TREE</button>
+  <h3>Keep Moving Forward</h3>
+  <div class="subtitle">Small actions build progress. Complete missions, learn skills, and celebrate your milestones.</div>
  </div>
 </section>
 
-<!-- QUESTS -->
 <section id="quests" class="screen">
- <div class="section-heading"><h2>Daily Quests</h2><span>MISSIONS</span></div>
+ <div class="heading"><h2>Daily Quests</h2><span>MISSIONS</span></div>
  <div class="card" id="dailyQuestList"></div>
- <div class="section-heading"><h2>Custom Tasks</h2><span>YOUR MISSIONS</span></div>
+ <div class="heading"><h2>Custom Tasks</h2><span>YOUR MISSIONS</span></div>
  <div class="card">
-  <h3>Create a Custom Task</h3>
-  <div class="subtitle">Choose a task and set its XP reward.</div>
-  <form class="custom-form" id="customForm">
+  <h3>Create a Custom Task</h3><div class="subtitle">Choose a task and an XP reward.</div>
+  <form class="form" id="customForm">
    <label for="customName">TASK NAME</label>
    <input id="customName" maxlength="45" placeholder="Example: Practice trumpet" required>
    <label for="customXP">XP REWARD (5–200)</label>
    <input id="customXP" type="number" min="5" max="200" step="5" value="25" required>
-   <button class="primary" type="submit">+ ADD CUSTOM TASK</button>
+   <button class="primary" type="submit">+ ADD TASK</button>
   </form>
  </div>
- <div class="card">
-  <div class="section-heading" style="margin-top:0"><h3>Your Custom Missions</h3><span id="customCount">0 TASKS</span></div>
-  <div id="customTaskList"></div>
- </div>
+ <div class="card"><div class="heading" style="margin-top:0"><h3>Your Missions</h3><span id="customCount">0 TASKS</span></div><div id="customTaskList"></div></div>
 </section>
 
-<!-- WORKOUTS -->
-<section id="workouts" class="screen">
- <div class="section-heading"><h2>Workout Library</h2><span>TRAINING</span></div>
- <div class="card">
-  <h3>Choose your path</h3>
-  <div class="subtitle">Unlock workout collections through your skill tree. Choose comfortable routines, take breaks, and allow time for recovery.</div>
- </div>
- <div id="workoutList"></div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="screen">
- <div class="section-heading"><h2>Skill Trees</h2><span>YOUR BUILD</span></div>
- <div class="skill-points">
-  <div><div class="stat-label">AVAILABLE SKILL POINTS</div><strong id="skillPoints">0</strong></div>
-  <div class="tag">+1 PER LEVEL</div>
- </div>
- <div class="subtitle" style="margin-bottom:15px">Reach a new level to earn a skill point. Spend points to unlock themed workout collections.</div>
- <div id="skillTree"></div>
-</section>
-
-<!-- TRACKER -->
 <section id="tracker" class="screen">
- <div class="section-heading"><h2>Body Tracker</h2><span>LIVE REP COUNT</span></div>
+ <div class="heading"><h2>Body Tracker</h2><span>LIVE REP COUNT</span></div>
  <div class="card">
-  <h3>Choose Your Exercise</h3>
-  <div class="subtitle">Position your phone so your body is visible from the side.</div>
+  <h3>Choose Exercise</h3><div class="subtitle">Position your phone so your body is visible from the side.</div>
   <div class="exercise-select">
    <button class="exercise-option selected" id="pushupChoice">💪 Push-ups</button>
    <button class="exercise-option" id="situpChoice">🔥 Sit-ups</button>
@@ -260,91 +217,137 @@ h3{font-size:16px}
    <button class="primary" id="startCamera">START CAMERA</button>
    <button class="secondary" id="stopCamera" disabled>STOP</button>
   </div>
-  <div class="camera-note">Camera permission is requested only when you start. Pose detection runs on your device; video is not recorded or uploaded by this tracker. Good lighting and a side view help accuracy.</div>
+  <div class="note">Camera access is requested only when you start. Pose detection runs on your device; this tracker does not record or upload video. Accuracy is experimental.</div>
  </div>
  <div class="card">
   <h3>Session Rewards</h3>
-  <div class="subtitle" id="sessionInfo">Complete a session to earn XP. Rewards are limited to 100 XP per session.</div>
+  <div class="subtitle" id="sessionInfo">Finish a session to earn XP. Maximum 100 XP per session.</div>
   <button class="primary" id="finishSession" style="width:100%;margin-top:14px" disabled>FINISH SESSION & CLAIM XP</button>
  </div>
- <div class="card">
-  <h3>Exercise safely</h3>
-  <div class="subtitle">Use comfortable movements, take breaks, and stop if you feel pain, dizzy, or unusually tired. The counter is an estimate and may miss or miscount reps.</div>
- </div>
+ <div class="card"><h3>Exercise safely</h3><div class="subtitle">Use comfortable movements, take breaks, and stop if you feel pain, dizzy, or unusually tired. The counter may miss or miscount repetitions.</div></div>
 </section>
 
-<!-- RANKS -->
-<section id="ranks" class="screen">
- <div class="section-heading"><h2>Global Rankings</h2><span>WORLDWIDE</span></div>
+<section id="progress" class="screen">
+ <div class="heading"><h2>Progress</h2><span>YOUR JOURNEY</span></div>
  <div class="card">
-  <h3>🏆 VYTRIX Leaderboard</h3>
-  <div class="subtitle">Online player accounts will be needed before real worldwide rankings can appear.</div>
-  <div style="margin-top:18px">
-   <div class="rank-row"><div class="rank-left"><div class="rank-number">🥇</div><div class="quest-title">Player One</div></div><div class="rank-xp">DEMO</div></div>
-   <div class="rank-row"><div class="rank-left"><div class="rank-number">🥈</div><div class="quest-title">Player Two</div></div><div class="rank-xp">DEMO</div></div>
-   <div class="rank-row"><div class="rank-left"><div class="rank-number">🥉</div><div class="quest-title">Player Three</div></div><div class="rank-xp">DEMO</div></div>
+  <div class="pill-row">
+   <button class="pill selected" data-period="week">Week</button>
+   <button class="pill" data-period="month">Month</button>
+   <button class="pill" data-period="year">Year</button>
   </div>
-  <div class="demo-note">Example entries only, not real player rankings.</div>
+  <h3>Activity Summary</h3>
+  <div class="stats" style="margin-top:14px">
+   <div class="stat"><div class="stat-label">SESSIONS</div><div class="stat-number" id="periodSessions">0</div></div>
+   <div class="stat"><div class="stat-label">ACTIVE MINUTES</div><div class="stat-number" id="periodMinutes">0</div></div>
+  </div>
+  <div class="stat"><div class="stat-label">XP EARNED IN THIS PERIOD</div><div class="stat-number" id="periodXP">0</div></div>
  </div>
- <div class="card"><h3>Your Progress</h3><div class="subtitle" id="rankYourXP">You have 0 XP.</div><div class="subtitle" id="rankYourLevel">You are level 1.</div></div>
+ <div class="card">
+  <div class="heading" style="margin-top:0"><h3>Performance Graph</h3><span>XP GROWTH</span></div>
+  <div class="subtitle">XP earned each day in the selected period.</div>
+  <div class="chart-wrap"><svg id="xpGraph" viewBox="0 0 320 165" role="img" aria-label="XP earned graph"></svg></div>
+  <div class="note" id="graphNote">Your activity will appear here as you earn XP.</div>
+ </div>
+ <div class="card">
+  <h3>Weekly Activity</h3>
+  <div class="subtitle">Recorded activity sessions by day.</div>
+  <div class="bar-row" id="activityBars"></div>
+ </div>
+ <div class="card">
+  <h3>Activity Focus</h3>
+  <div class="subtitle">Based on your recorded activity categories.</div>
+  <div id="focusStats"></div>
+ </div>
+ <div class="card">
+  <div class="heading" style="margin-top:0"><h3>Personal Records</h3><span>MILESTONES</span></div>
+  <div id="recordsList"></div>
+ </div>
+ <div class="card">
+  <div class="heading" style="margin-top:0"><h3>Activity History</h3><span>RECENT</span></div>
+  <div id="historyList"></div>
+ </div>
 </section>
 
-<!-- PROFILE -->
+<section id="skills" class="screen">
+ <div class="heading"><h2>Skill Trees</h2><span>UPGRADE YOURSELF</span></div>
+ <div class="card hero">
+  <div class="stat-label">AVAILABLE SKILL POINTS</div>
+  <div class="stat-number" id="skillPointsDisplay">0</div>
+  <div class="subtitle">Earn one skill point every time you reach a new level.</div>
+ </div>
+ <div class="card">
+  <h3>🌟 Strength Path</h3>
+  <div class="subtitle">Build a foundation of strength and movement skills.</div>
+  <div id="strengthSkills"></div>
+ </div>
+ <div class="card">
+  <h3>🏃 Endurance Path</h3>
+  <div class="subtitle">Explore steady movement and endurance.</div>
+  <div id="enduranceSkills"></div>
+ </div>
+ <div class="card">
+  <h3>🧘 Balance Path</h3>
+  <div class="subtitle">Discover mobility, recovery, and balance.</div>
+  <div id="balanceSkills"></div>
+ </div>
+ <div class="heading"><h2>Themed Workouts</h2><span>UNLOCKABLE PLANS</span></div>
+ <div id="workoutList"></div>
+</section>
+
+<section id="ranks" class="screen">
+ <div class="heading"><h2>Global Rankings</h2><span>WORLDWIDE</span></div>
+ <div class="card">
+  <h3>🏆 Vytrix Leaderboard</h3>
+  <div class="subtitle">Online player accounts are not connected yet. These are examples only.</div>
+  <div class="rank-row"><strong>🥇 Player One</strong><span class="reward">DEMO</span></div>
+  <div class="rank-row"><strong>🥈 Player Two</strong><span class="reward">DEMO</span></div>
+  <div class="rank-row"><strong>🥉 Player Three</strong><span class="reward">DEMO</span></div>
+  <div class="note">Example entries only, not real player rankings.</div>
+ </div>
+ <div class="card"><h3>Your Progress</h3><div class="subtitle" id="rankYourXP"></div><div class="subtitle" id="rankYourLevel"></div></div>
+</section>
+
 <section id="profile" class="screen">
- <div class="section-heading"><h2>Player Profile</h2><span>YOUR IDENTITY</span></div>
+ <div class="heading"><h2>Player Profile</h2><span>YOUR IDENTITY</span></div>
  <div class="card profile-center">
-  <div class="profile-avatar">✦</div>
-  <h2 id="profileUsername">VYTRIX PLAYER</h2>
+  <div class="profile-avatar">⚡</div>
+  <h2 id="profileUsername">ASCENDER</h2>
   <div class="subtitle" id="profileLevel">LEVEL 1</div>
-  <div class="stats" style="margin-top:20px;text-align:left">
+  <div class="stats" style="margin-top:18px;text-align:left">
    <div class="stat"><div class="stat-label">TOTAL XP</div><div class="stat-number" id="profileXP">0</div></div>
-   <div class="stat"><div class="stat-label">COMPLETED</div><div class="stat-number" id="profileCompleted">0</div></div>
+   <div class="stat"><div class="stat-label">SKILL POINTS SPENT</div><div class="stat-number" id="spentPoints">0</div></div>
   </div>
   <div class="profile-edit">
-   <label for="usernameInput">PLAYER USERNAME</label>
+   <label class="stat-label" for="usernameInput">PLAYER USERNAME</label>
    <input class="search-input" id="usernameInput" maxlength="18" placeholder="Choose a username">
    <button class="primary" id="saveUsername">SAVE USERNAME</button>
   </div>
  </div>
- <div class="card"><h3>About VYTRIX</h3><div class="subtitle">Train smarter. Level higher. Keep moving forward.</div></div>
+ <div class="card"><h3>About Vytrix</h3><div class="subtitle">Build your skills. Track your progress. Keep climbing.</div></div>
 </section>
 </main>
 
 <nav class="bottom-nav">
  <button class="nav-button active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
  <button class="nav-button" data-screen="quests"><span class="nav-icon">⚔</span>Quests</button>
- <button class="nav-button" data-screen="workouts"><span class="nav-icon">🏋</span>Workouts</button>
- <button class="nav-button" data-screen="skills"><span class="nav-icon">✧</span>Skills</button>
- <button class="nav-button" data-screen="tracker"><span class="nav-icon">📷</span>Tracker</button>
+ <button class="nav-button" data-screen="tracker"><span class="nav-icon">📷</span>Track</button>
+ <button class="nav-button" data-screen="progress"><span class="nav-icon">📈</span>Progress</button>
+ <button class="nav-button" data-screen="skills"><span class="nav-icon">✦</span>Skills</button>
+ <button class="nav-button" data-screen="ranks"><span class="nav-icon">🏆</span>Ranks</button>
+ <button class="nav-button" data-screen="profile"><span class="nav-icon">👤</span>Profile</button>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script type="module">
 "use strict";
 
-/* STORAGE: KEEP THE ORIGINAL KEYS */
-const DAILY_QUESTS=[
- {id:"movement",name:"Movement",description:"Make time for comfortable movement.",xp:50,icon:"🏃"},
- {id:"hydration",name:"Hydration",description:"Remember to drink water.",xp:25,icon:"💧"},
- {id:"strength",name:"Strength",description:"Try a suitable strength activity.",xp:75,icon:"💪"},
- {id:"recovery",name:"Recovery",description:"Make time for rest and recovery.",xp:50,icon:"🌙"}
+/* STORAGE AND PLAYER DATA */
+const DAILY=[
+ {id:"movement",name:"Movement",description:"Enjoy some comfortable movement.",xp:50,icon:"🏃",category:"cardio"},
+ {id:"hydration",name:"Hydration",description:"Remember to drink water.",xp:25,icon:"💧",category:"recovery"},
+ {id:"strength",name:"Strength",description:"Try a suitable strength activity.",xp:75,icon:"💪",category:"strength"},
+ {id:"recovery",name:"Recovery",description:"Make time for rest and recovery.",xp:50,icon:"🌙",category:"recovery"}
 ];
-
-const SKILLS=[
- {id:"strength",name:"Strength Path",icon:"💪",description:"Build a foundation with balanced strength routines.",workouts:[
-  {id:"foundation",name:"Foundation Training",description:"A beginner-friendly full-body routine.",moves:["Comfortable bodyweight squats","Wall or incline push-ups","Gentle glute bridges","Easy cooldown"]},
-  {id:"upper",name:"Upper Body Basics",description:"A balanced upper-body workout.",moves:["Wall push-ups","Light resistance rows","Arm circles","Gentle stretching"]}
- ]},
- {id:"endurance",name:"Endurance Path",icon:"⚡",description:"Build stamina through enjoyable movement.",workouts:[
-  {id:"active",name:"Active Day",description:"A simple movement session.",moves:["Easy walk","Comfortable marching","Gentle step-ups","Cool down"]},
-  {id:"cardio",name:"Cardio Mix",description:"A varied, low-impact cardio session.",moves:["March in place","Easy dance movement","Side steps","Cool down"]}
- ]},
- {id:"mobility",name:"Mobility Path",icon:"🧘",description:"Explore flexibility, balance, and recovery.",workouts:[
-  {id:"flexibility",name:"Flexibility Flow",description:"A gentle mobility session.",moves:["Shoulder rolls","Gentle torso turns","Ankle circles","Comfortable stretches"]},
-  {id:"recovery",name:"Recovery Flow",description:"A light recovery routine.",moves:["Easy walk","Gentle breathing","Comfortable stretches","Relaxation"]}
- ]}
-];
-
 function readJSON(key,fallback){
  try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}
  catch{return fallback}
@@ -354,73 +357,73 @@ let completed=readJSON("ascendCompleted",[]);
 if(!Array.isArray(completed))completed=[];
 let customTasks=readJSON("ascendCustomTasks",[]);
 if(!Array.isArray(customTasks))customTasks=[];
-let username=localStorage.getItem("ascendUsername")||"VYTRIX PLAYER";
-
-/* NEW SKILL STORAGE */
-let unlockedSkills=readJSON("vytrixUnlockedSkills",[]);
+let username=localStorage.getItem("ascendUsername")||"ASCENDER";
+let activityLog=readJSON("vytrixActivity",[]);
+if(!Array.isArray(activityLog))activityLog=[];
+let unlockedSkills=readJSON("vytrixSkills",[]);
 if(!Array.isArray(unlockedSkills))unlockedSkills=[];
-let spentPoints=Math.max(0,Number(localStorage.getItem("vytrixSpentPoints"))||0);
+let activePeriod="week";
 
 function level(){return Math.floor(xp/500)+1}
-function availablePoints(){return Math.max(0,level()-1-spentPoints)}
+function totalSkillPoints(){return level()-1}
+function availablePoints(){return Math.max(0,totalSkillPoints()-unlockedSkills.length)}
 function saveProgress(){
  localStorage.setItem("ascendXP",String(xp));
  localStorage.setItem("ascendCompleted",JSON.stringify(completed));
 }
 function saveTasks(){localStorage.setItem("ascendCustomTasks",JSON.stringify(customTasks))}
-function saveSkills(){
- localStorage.setItem("vytrixUnlockedSkills",JSON.stringify(unlockedSkills));
- localStorage.setItem("vytrixSpentPoints",String(spentPoints));
-}
-function saveName(){localStorage.setItem("ascendUsername",username)}
-
+function saveUser(){localStorage.setItem("ascendUsername",username)}
+function saveActivity(){localStorage.setItem("vytrixActivity",JSON.stringify(activityLog))}
+function saveSkills(){localStorage.setItem("vytrixSkills",JSON.stringify(unlockedSkills))}
 let toastTimer;
 function toast(message){
- const el=document.getElementById("toast");
- el.textContent=message;el.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.style.display="none",2400);
+ const el=document.getElementById("toast");el.textContent=message;el.style.display="block";
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2400);
 }
-function checkLevelUp(oldLevel){
- if(level()>oldLevel){
-  toast("LEVEL UP! You reached level "+level()+"! +"+(level()-oldLevel)+" skill point(s) earned.");
- }
+function logActivity(amount,category,minutes=0,type="XP"){
+ activityLog.push({date:new Date().toISOString(),xp:amount,category,minutes,type});
+ saveActivity();
+}
+function addXP(amount,category,type="XP",minutes=0){
+ const old=level();xp+=amount;saveProgress();
+ logActivity(amount,category,minutes,type);
+ update();
+ if(level()>old)toast("LEVEL UP! You reached level "+level()+"! +1 skill point!");
+ else toast("+"+amount+" XP earned!");
 }
 
 /* NAVIGATION */
-function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
- document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
- if(id!=="tracker"&&cameraStream)stopTracking(false);
- window.scrollTo({top:0,behavior:"smooth"});
- update();
-}
-document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.screen)));
-window.showScreen=showScreen;
+document.querySelectorAll(".nav-button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const target=btn.dataset.screen;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===target));
+  document.querySelectorAll(".nav-button").forEach(n=>n.classList.toggle("active",n===btn));
+  if(target!=="tracker"&&cameraStream)stopTracking();
+  window.scrollTo({top:0,behavior:"smooth"});update();
+ });
+});
 
-/* DAILY QUESTS */
+/* QUESTS */
 function claimDaily(id){
  if(completed.includes(id)){toast("Already claimed!");return}
- const q=DAILY_QUESTS.find(x=>x.id===id);if(!q)return;
- const old=level();completed.push(id);xp+=q.xp;saveProgress();update();
- toast("+"+q.xp+" XP earned!");checkLevelUp(old);
+ const q=DAILY.find(x=>x.id===id);if(!q)return;
+ completed.push(id);saveProgress();addXP(q.xp,q.category,"Quest");
 }
-function dailyRow(q){
- const done=completed.includes(q.id);
- const row=document.createElement("div");row.className="quest";
+function dailyElement(q){
+ const done=completed.includes(q.id),row=document.createElement("div");row.className="quest";
  const icon=document.createElement("div");icon.className="quest-icon";icon.textContent=q.icon;
  const info=document.createElement("div");info.className="quest-info";
- const title=document.createElement("div");title.className="quest-title";title.textContent=q.name;
+ const name=document.createElement("div");name.className="quest-title";name.textContent=q.name;
  const desc=document.createElement("div");desc.className="subtitle";desc.textContent=q.description;
  const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+q.xp+" XP";
- info.append(title,desc,reward);
- const btn=document.createElement("button");btn.className="primary";btn.textContent=done?"Done ✓":"Claim";btn.disabled=done;btn.onclick=()=>claimDaily(q.id);
- row.append(icon,info,btn);return row;
+ info.append(name,desc,reward);
+ const button=document.createElement("button");button.className="primary";button.textContent=done?"Done ✓":"Claim";button.disabled=done;button.onclick=()=>claimDaily(q.id);
+ row.append(icon,info,button);return row;
 }
 function renderDaily(){
- const a=document.getElementById("homeQuestList"),b=document.getElementById("dailyQuestList");
- a.replaceChildren();b.replaceChildren();
- DAILY_QUESTS.forEach(q=>{a.append(dailyRow(q));b.append(dailyRow(q))});
+ const home=document.getElementById("homeQuestList"),list=document.getElementById("dailyQuestList");
+ home.replaceChildren();list.replaceChildren();
+ DAILY.forEach(q=>{home.append(dailyElement(q));list.append(dailyElement(q))});
 }
 
 /* CUSTOM TASKS */
@@ -428,115 +431,217 @@ document.getElementById("customForm").addEventListener("submit",e=>{
  e.preventDefault();
  const name=document.getElementById("customName").value.trim();
  const reward=Number(document.getElementById("customXP").value);
- if(!name){toast("Enter a task name.");return}
- if(!Number.isInteger(reward)||reward<5||reward>200){toast("XP must be 5–200.");return}
+ if(!name||!Number.isInteger(reward)||reward<5||reward>200){toast("Enter a name and XP between 5 and 200.");return}
  customTasks.push({id:Date.now()+"-"+Math.random(),name,xp:reward,done:false});
- saveTasks();document.getElementById("customName").value="";
- document.getElementById("customXP").value="25";update();toast("Custom task added!");
+ saveTasks();document.getElementById("customName").value="";update();toast("Task added!");
 });
-function claimCustom(id){
- const t=customTasks.find(x=>x.id===id);if(!t||t.done)return;
- const old=level();t.done=true;xp+=t.xp;saveTasks();saveProgress();update();
- toast("+"+t.xp+" XP earned!");checkLevelUp(old);
-}
-function deleteCustom(id){
- if(!confirm("Delete this custom task?"))return;
- customTasks=customTasks.filter(x=>x.id!==id);saveTasks();update();
-}
-function renderCustom(){
+function renderTasks(){
  const list=document.getElementById("customTaskList");list.replaceChildren();
  document.getElementById("customCount").textContent=customTasks.length+" TASKS";
- if(!customTasks.length){
-  const e=document.createElement("div");e.className="empty";e.textContent="No custom tasks yet. Create your first mission!";list.append(e);return;
- }
+ if(!customTasks.length){const e=document.createElement("div");e.className="empty";e.textContent="No custom tasks yet. Create your first mission!";list.append(e);return}
  customTasks.forEach(t=>{
   const row=document.createElement("div");row.className="task-row";
   const info=document.createElement("div");info.className="quest-info";
-  const name=document.createElement("div");name.className="quest-title";name.textContent=t.name;
+  const title=document.createElement("div");title.className="quest-title";title.textContent=t.name;
   const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+t.xp+" XP";
-  info.append(name,reward);
-  const actions=document.createElement("div");actions.className="custom-actions";
-  const claim=document.createElement("button");claim.className="primary";claim.textContent=t.done?"Done ✓":"Claim";claim.disabled=t.done;claim.onclick=()=>claimCustom(t.id);
-  const del=document.createElement("button");del.className="secondary danger";del.textContent="✕";del.onclick=()=>deleteCustom(t.id);
-  actions.append(claim,del);row.append(info,actions);list.append(row);
+  info.append(title,reward);
+  const claim=document.createElement("button");claim.className="primary";claim.textContent=t.done?"Done ✓":"Claim";claim.disabled=t.done;
+  claim.onclick=()=>{if(t.done)return;t.done=true;saveTasks();addXP(t.xp,"custom","Custom task")};
+  const del=document.createElement("button");del.className="secondary danger";del.textContent="✕";
+  del.setAttribute("aria-label","Delete "+t.name);
+  del.onclick=()=>{if(confirm("Delete this task?")){customTasks=customTasks.filter(x=>x.id!==t.id);saveTasks();update()}};
+  const actions=document.createElement("div");actions.style.display="flex";actions.style.gap="5px";actions.append(claim,del);
+  row.append(info,actions);list.append(row);
  });
 }
 
-/* SKILL TREE */
-function unlockSkill(id){
- if(unlockedSkills.includes(id)){toast("Already unlocked!");return}
- if(availablePoints()<1){toast("You need another skill point. Level up first!");return}
- const node=SKILLS.flatMap(b=>b.workouts).find(w=>w.id===id);
- if(!node)return;
- unlockedSkills.push(id);spentPoints++;saveSkills();update();
- toast(node.name+" unlocked!");
+/* SKILL TREES AND THEMED WORKOUTS */
+const SKILLS=[
+ {id:"strength1",tree:"strength",name:"Strength Foundations",icon:"💪",cost:1,desc:"Unlock the Strength Foundations themed workout."},
+ {id:"strength2",tree:"strength",name:"Power Builder",icon:"⚡",cost:2,desc:"Unlock the Power Builder themed workout.",requires:"strength1"},
+ {id:"endurance1",tree:"endurance",name:"Endurance Explorer",icon:"🏃",cost:1,desc:"Unlock the Endurance Explorer themed workout."},
+ {id:"endurance2",tree:"endurance",name:"Distance Voyager",icon:"🌄",cost:2,desc:"Unlock the Distance Voyager themed workout.",requires:"endurance1"},
+ {id:"balance1",tree:"balance",name:"Mobility Basics",icon:"🧘",cost:1,desc:"Unlock the Mobility Basics themed workout."},
+ {id:"balance2",tree:"balance",name:"Balance Master",icon:"🌙",cost:2,desc:"Unlock the Balance Master themed workout.",requires:"balance1"}
+];
+const WORKOUTS=[
+ {skill:"strength1",name:"Strength Foundations",icon:"💪",desc:"A beginner-friendly collection of bodyweight movement ideas.",items:["Wall push-ups or incline push-ups","Comfortable bodyweight squats","Gentle stretching"]},
+ {skill:"strength2",name:"Power Builder",icon:"⚡",desc:"A varied strength-themed collection. Choose comfortable options.",items:["Incline push-ups","Supported squats","Rest and recovery breaks"]},
+ {skill:"endurance1",name:"Endurance Explorer",icon:"🏃",desc:"Explore steady, enjoyable movement.",items:["Easy walk","Gentle cycling","Relaxed cooldown"]},
+ {skill:"endurance2",name:"Distance Voyager",icon:"🌄",desc:"A themed plan for building a regular movement habit.",items:["Choose an enjoyable outdoor activity","Take breaks when needed","Finish with a relaxed cooldown"]},
+ {skill:"balance1",name:"Mobility Basics",icon:"🧘",desc:"A gentle mobility and flexibility collection.",items:["Shoulder mobility","Comfortable hip mobility","Gentle full-body stretches"]},
+ {skill:"balance2",name:"Balance Master",icon:"🌙",desc:"A calm movement and recovery collection.",items:["Single-leg balance near support","Gentle mobility flow","Relaxation and recovery"]}
+];
+function spendSkill(id){
+ const s=SKILLS.find(x=>x.id===id);if(!s||unlockedSkills.includes(id))return;
+ if(s.requires&&!unlockedSkills.includes(s.requires)){toast("Unlock the previous skill first.");return}
+ if(availablePoints()<s.cost){toast("Not enough skill points yet.");return}
+ unlockedSkills.push(id);saveSkills();update();toast(s.name+" unlocked!");
 }
 function renderSkills(){
- const root=document.getElementById("skillTree");root.replaceChildren();
- document.getElementById("skillPoints").textContent=availablePoints();
- document.getElementById("homePoints").textContent=availablePoints();
- SKILLS.forEach(branch=>{
-  const section=document.createElement("div");section.className="card skill-branch";
-  const heading=document.createElement("div");heading.className="branch-title";
-  const icon=document.createElement("span");icon.className="branch-icon";icon.textContent=branch.icon;
-  const title=document.createElement("div");title.innerHTML="<h3>"+branch.name+"</h3><div class='subtitle'>"+branch.description+"</div>";
-  heading.append(icon,title);section.append(heading);
-  branch.workouts.forEach(w=>{
-   const unlocked=unlockedSkills.includes(w.id);
-   const node=document.createElement("div");node.className="skill-node "+(unlocked?"unlocked":"locked");
-   const top=document.createElement("div");top.className="node-top";
-   const name=document.createElement("strong");name.textContent=w.name;
-   const status=document.createElement("span");status.className="node-status";status.textContent=unlocked?"UNLOCKED":"COST: 1 POINT";
-   top.append(name,status);
-   const desc=document.createElement("p");desc.textContent=w.description;
-   const btn=document.createElement("button");btn.className=unlocked?"secondary":"primary";
-   btn.textContent=unlocked?"✓ Unlocked":"Unlock Workout";
-   btn.disabled=unlocked||availablePoints()<1;btn.onclick=()=>unlockSkill(w.id);
-   node.append(top,desc,btn);section.append(node);
+ document.getElementById("skillPointsDisplay").textContent=availablePoints();
+ document.getElementById("homeSkillPoints").textContent=availablePoints();
+ for(const tree of ["strength","endurance","balance"]){
+  const target=document.getElementById(tree+"Skills");target.replaceChildren();
+  SKILLS.filter(s=>s.tree===tree).forEach(s=>{
+   const owned=unlockedSkills.includes(s.id),blocked=s.requires&&!unlockedSkills.includes(s.requires);
+   const row=document.createElement("div");row.className="skill-card"+(blocked?" locked":"");
+   const icon=document.createElement("div");icon.className="skill-icon";icon.textContent=owned?"✓":s.icon;
+   const info=document.createElement("div");info.className="skill-info";
+   const name=document.createElement("strong");name.textContent=s.name;
+   const desc=document.createElement("p");desc.textContent=s.desc+" Cost: "+s.cost+" skill point"+(s.cost===1?"":"s")+".";
+   info.append(name,desc);
+   const button=document.createElement("button");button.className=owned?"secondary":"primary";
+   button.textContent=owned?"Unlocked":blocked?"Locked": "Unlock";
+   button.disabled=owned||blocked||availablePoints()<s.cost;
+   button.onclick=()=>spendSkill(s.id);
+   row.append(icon,info,button);target.append(row);
   });
-  root.append(section);
- });
-}
-
-/* WORKOUT LIBRARY */
-function renderWorkouts(){
- const root=document.getElementById("workoutList");root.replaceChildren();
- let any=false;
- SKILLS.forEach(branch=>{
-  branch.workouts.forEach(w=>{
-   if(!unlockedSkills.includes(w.id))return;
-   any=true;
-   const card=document.createElement("div");card.className="card";
-   const row=document.createElement("div");row.className="workout-row";
-   const icon=document.createElement("div");icon.className="quest-icon";icon.textContent=branch.icon;
-   const info=document.createElement("div");info.className="quest-info";
-   const title=document.createElement("div");title.className="quest-title";title.textContent=w.name;
-   const desc=document.createElement("div");desc.className="subtitle";desc.textContent=w.description;
-   info.append(title,desc);row.append(icon,info);
-   card.append(row);
-   const list=document.createElement("div");list.style.marginTop="12px";
-   w.moves.forEach((move,i)=>{
-    const line=document.createElement("div");line.className="subtitle";
-    line.style.padding="7px 0";line.textContent=(i+1)+". "+move;list.append(line);
-   });
-   card.append(list);root.append(card);
-  });
- });
- if(!any){
-  const e=document.createElement("div");e.className="card empty";
-  e.textContent="Your workout library is waiting! Earn a skill point and unlock your first workout in the Skill Trees tab.";
-  root.append(e);
  }
+ const list=document.getElementById("workoutList");list.replaceChildren();
+ WORKOUTS.forEach(w=>{
+  if(!unlockedSkills.includes(w.skill))return;
+  const card=document.createElement("div");card.className="workout-card";
+  const title=document.createElement("h3");title.textContent=w.icon+" "+w.name;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent="UNLOCKED";title.append(tag);
+  const desc=document.createElement("p");desc.textContent=w.desc;
+  const items=document.createElement("ul");items.style.paddingLeft="20px";items.style.fontSize="12px";items.style.lineHeight="1.9";
+  w.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;items.append(li)});
+  card.append(title,desc,items);list.append(card);
+ });
+ if(!list.children.length){const e=document.createElement("div");e.className="card empty";e.textContent="Unlock skills to discover themed workouts!";list.append(e)}
 }
 
-/* PROFILE */
-document.getElementById("saveUsername").addEventListener("click",()=>{
- const name=document.getElementById("usernameInput").value.trim();
- if(!name){toast("Enter a username.");return}
- username=name.slice(0,18);saveName();update();toast("Username saved!");
+/* PROGRESS DASHBOARD */
+document.querySelectorAll("[data-period]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  activePeriod=btn.dataset.period;
+  document.querySelectorAll("[data-period]").forEach(b=>b.classList.toggle("selected",b===btn));
+  renderProgress();
+ });
 });
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function periodStart(period){
+ const now=new Date();
+ if(period==="week"){
+  const d=startOfDay(now);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;
+ }
+ if(period==="month")return new Date(now.getFullYear(),now.getMonth(),1);
+ return new Date(now.getFullYear(),0,1);
+}
+function periodEnd(){const d=startOfDay(new Date());d.setDate(d.getDate()+1);return d}
+function inPeriod(item,start,end){const d=new Date(item.date);return d>=start&&d<end}
+function getPeriodData(){
+ const start=periodStart(activePeriod),end=periodEnd();
+ return activityLog.filter(a=>inPeriod(a,start,end));
+}
+function renderGraph(data){
+ const svg=document.getElementById("xpGraph");svg.replaceChildren();
+ const NS="http://www.w3.org/2000/svg";
+ function el(tag,attrs,parent=svg){
+  const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.append(n);return n;
+ }
+ const start=periodStart(activePeriod),end=periodEnd();
+ let slots=[];
+ if(activePeriod==="week"){
+  for(let i=0;i<7;i++){const d=new Date(start);d.setDate(d.getDate()+i);slots.push(d)}
+ }else if(activePeriod==="month"){
+  for(let i=0;i<new Date().getDate();i++){const d=new Date(start);d.setDate(d.getDate()+i);slots.push(d)}
+ }else{
+  for(let i=0;i<new Date().getMonth()+1;i++)slots.push(new Date(start.getFullYear(),i,1));
+ }
+ const values=slots.map(d=>data.filter(a=>{
+  const x=new Date(a.date);
+  return activePeriod==="year"
+   ?x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()
+   :x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()&&x.getDate()===d.getDate();
+ }).reduce((sum,a)=>sum+(Number(a.xp)||0),0));
+ const max=Math.max(50,...values),left=27,right=310,top=12,bottom=128;
+ [0,.33,.66,1].forEach(t=>{const y=bottom-t*(bottom-top);el("line",{x1:left,y1:y,x2:right,y2:y,class:"chart-grid"})});
+ const pts=values.map((v,i)=>{
+  const x=values.length===1?(left+right)/2:left+i*(right-left)/(values.length-1);
+  const y=bottom-(v/max)*(bottom-top);return [x,y];
+ });
+ if(pts.length){
+  const path=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  const area=path+" L "+pts[pts.length-1][0]+" "+bottom+" L "+pts[0][0]+" "+bottom+" Z";
+  el("path",{d:area,fill:"#9865ff",opacity:".16"});
+  el("path",{d:path,class:"chart-line"});
+  pts.forEach(p=>el("circle",{cx:p[0],cy:p[1],r:3.5,class:"chart-dot"}));
+ }
+ const labelIndexes=activePeriod==="month"?[0,Math.floor((slots.length-1)/2),slots.length-1]:slots.map((_,i)=>i);
+ [...new Set(labelIndexes)].filter(i=>i>=0&&i<slots.length).forEach(i=>{
+  const d=slots[i],label=activePeriod==="year"?d.toLocaleString("en-US",{month:"short"}):d.toLocaleString("en-US",{month:"numeric",day:"numeric"});
+  const x=values.length===1?160:left+i*(right-left)/(values.length-1);
+  const text=el("text",{x,y:151,"text-anchor":"middle",class:"chart-label"});text.textContent=label;
+ });
+ document.getElementById("graphNote").textContent=values.some(v=>v>0)?"Your recorded XP activity is shown above.":"Your graph will grow as you earn XP.";
+}
+function renderProgress(){
+ const data=getPeriodData();
+ const sessions=data.filter(a=>a.type==="Workout"||a.type==="Tracker").length;
+ const minutes=data.reduce((s,a)=>s+(Number(a.minutes)||0),0);
+ const earned=data.reduce((s,a)=>s+(Number(a.xp)||0),0);
+ document.getElementById("periodSessions").textContent=sessions;
+ document.getElementById("periodMinutes").textContent=minutes;
+ document.getElementById("periodXP").textContent=earned;
+ renderGraph(data);
+ const weekly=activityLog.filter(a=>new Date(a.date)>=new Date(Date.now()-7*86400000));
+ const counts=Array(7).fill(0);
+ weekly.forEach(a=>{const diff=Math.floor((startOfDay(new Date()).getTime()-startOfDay(new Date(a.date)).getTime())/86400000);if(diff>=0&&diff<7)counts[6-diff]++});
+ const bars=document.getElementById("activityBars");bars.replaceChildren();
+ const max=Math.max(1,...counts);
+ ["M","T","W","T","F","S","S"].forEach((day,i)=>{
+  const col=document.createElement("div");col.className="bar-col";
+  const bar=document.createElement("div");bar.className="bar";bar.style.height=(counts[i]/max*88)+"%";
+  const label=document.createElement("div");label.className="bar-label";label.textContent=day;
+  col.append(bar,label);bars.append(col);
+ });
+ const categories={strength:0,cardio:0,recovery:0,other:0};
+ activityLog.forEach(a=>{categories[a.category]!==undefined?categories[a.category]++:categories.other++});
+ const total=Object.values(categories).reduce((a,b)=>a+b,0)||1;
+ const focus=document.getElementById("focusStats");focus.replaceChildren();
+ [["Strength","strength","#a477ff"],["Cardio","cardio","#668dff"],["Recovery","recovery","#53c9e5"],["Other","other","#8490b8"]].forEach(([name,key,color])=>{
+  const pct=Math.round(categories[key]/total*100);
+  const label=document.createElement("div");label.style.display="flex";label.style.justifyContent="space-between";label.style.fontSize="11px";label.textContent=name;
+  const value=document.createElement("span");value.textContent=pct+"%";label.append(value);
+  const track=document.createElement("div");track.className="focus-line";
+  const fill=document.createElement("div");fill.className="focus-fill";fill.style.width=pct+"%";fill.style.background=color;
+  track.append(fill);focus.append(label,track);
+ });
+ renderRecords();
+ renderHistory();
+}
+function renderRecords(){
+ const list=document.getElementById("recordsList");list.replaceChildren();
+ const bestXP=Math.max(0,...activityLog.map(a=>Number(a.xp)||0));
+ const bestReps=Math.max(0,...activityLog.filter(a=>a.type==="Tracker").map(a=>Number(a.reps)||0));
+ const records=[["⭐","Highest XP activity",bestXP+" XP"],["💪","Most reps in a session",bestReps+" reps"],["🏅","Current level","Level "+level()]];
+ records.forEach(r=>{
+  const row=document.createElement("div");row.className="record-row";
+  const icon=document.createElement("div");icon.textContent=r[0];
+  const name=document.createElement("div");name.className="quest-info";name.textContent=r[1];
+  const val=document.createElement("strong");val.className="reward";val.textContent=r[2];
+  row.append(icon,name,val);list.append(row);
+ });
+}
+function renderHistory(){
+ const list=document.getElementById("historyList");list.replaceChildren();
+ const recent=[...activityLog].reverse().slice(0,8);
+ if(!recent.length){const e=document.createElement("div");e.className="empty";e.textContent="No activity recorded yet.";list.append(e);return}
+ recent.forEach(a=>{
+  const row=document.createElement("div");row.className="history-row";
+  const icon=document.createElement("div");icon.className="quest-icon";icon.textContent=a.category==="strength"?"💪":a.category==="cardio"?"🏃":a.category==="recovery"?"🌙":"⚡";
+  const info=document.createElement("div");info.className="quest-info";
+  const title=document.createElement("div");title.className="quest-title";title.textContent=a.type;
+  const date=document.createElement("div");date.className="subtitle";date.textContent=new Date(a.date).toLocaleDateString();
+  info.append(title,date);
+  const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+a.xp+" XP";
+  row.append(icon,info,reward);list.append(row);
+ });
+}
 
-/* CAMERA TRACKER */
+/* CAMERA REP TRACKER */
 const video=document.getElementById("cameraVideo");
 const placeholder=document.getElementById("cameraPlaceholder");
 const repDisplay=document.getElementById("repCount");
@@ -545,78 +650,55 @@ const sessionInfo=document.getElementById("sessionInfo");
 const startButton=document.getElementById("startCamera");
 const stopButton=document.getElementById("stopCamera");
 const finishButton=document.getElementById("finishSession");
-
 let exercise="pushup",cameraStream=null,landmarker=null,animationFrame=null;
-let lastVideoTime=-1,reps=0,phase="ready",sessionClaimed=false;
-let sessionActive=false,detectorLoading=false,lastRepTime=0;
-
-function setExercise(value){
- if(sessionActive||cameraStream){toast("Stop the current session first.");return}
- exercise=value;reps=0;phase="ready";repDisplay.textContent="0";
- document.getElementById("pushupChoice").classList.toggle("selected",value==="pushup");
- document.getElementById("situpChoice").classList.toggle("selected",value==="situp");
- statusDisplay.textContent=value==="pushup"?"Side view: keep your shoulders, elbows and wrists visible.":"Side view: keep your shoulders, hips and knees visible.";
+let lastVideoTime=-1,reps=0,phase="ready",sessionActive=false,lastRepTime=0,sessionStart=0;
+function setExercise(v){
+ if(sessionActive||cameraStream){toast("Finish or stop the current session first.");return}
+ exercise=v;reps=0;phase="ready";repDisplay.textContent="0";
+ document.getElementById("pushupChoice").classList.toggle("selected",v==="pushup");
+ document.getElementById("situpChoice").classList.toggle("selected",v==="situp");
+ statusDisplay.textContent="Side view: keep the relevant joints visible.";
 }
 document.getElementById("pushupChoice").onclick=()=>setExercise("pushup");
 document.getElementById("situpChoice").onclick=()=>setExercise("situp");
-
 function angle(a,b,c){
  const r=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
- let d=Math.abs(r*180/Math.PI);if(d>180)d=360-d;return d;
+ let d=Math.abs(r*180/Math.PI);return d>180?360-d:d;
 }
-function visible(landmarks,index){
- const p=landmarks[index];return p&&(p.visibility??1)>.45?p:null;
+function point(l,i){const p=l[i];return p&&(p.visibility===undefined||p.visibility>.45)?p:null}
+function chooseSide(l){
+ const sides=[{sh:11,el:13,wr:15,hip:23,knee:25},{sh:12,el:14,wr:16,hip:24,knee:26}];
+ let best=null,score=-1;
+ sides.forEach(s=>{const ids=[s.sh,s.el,s.wr,s.hip,s.knee];const pts=ids.map(i=>point(l,i));const n=pts.filter(Boolean).length;if(n>score){score=n;best=s}});
+ return score>=3?best:null;
 }
-function bestSide(l){
- const sides=[
-  {shoulder:11,elbow:13,wrist:15,hip:23,knee:25},
-  {shoulder:12,elbow:14,wrist:16,hip:24,knee:26}
- ];
- let best=null,scoreBest=-1;
- for(const s of sides){
-  const points=[s.shoulder,s.elbow,s.wrist,s.hip,s.knee].map(i=>visible(l,i));
-  const score=points.reduce((sum,p)=>sum+(p?(p.visibility??1):0),0);
-  if(score>scoreBest){scoreBest=score;best={s,points}}
- }
- return scoreBest>=2.7?best:null;
-}
-async function loadPose(){
+async function loadDetector(){
  if(landmarker)return landmarker;
- if(detectorLoading)throw new Error("Pose detector is loading.");
- detectorLoading=true;
- try{
-  const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
-  const files=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
-  const options={
-   baseOptions:{
-    modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-    delegate:"CPU"
-   },
-   runningMode:"VIDEO",numPoses:1
-  };
-  landmarker=await vision.PoseLandmarker.createFromOptions(files,options);
-  return landmarker;
- }finally{detectorLoading=false}
+ const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+ const files=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+ const options={baseOptions:{
+  modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+ },runningMode:"VIDEO",numPoses:1};
+ try{options.baseOptions.delegate="GPU";landmarker=await vision.PoseLandmarker.createFromOptions(files,options)}
+ catch(e){options.baseOptions.delegate="CPU";landmarker=await vision.PoseLandmarker.createFromOptions(files,options)}
+ return landmarker;
 }
 async function startTracking(){
  if(cameraStream)return;
- if(!navigator.mediaDevices?.getUserMedia){
-  toast("Camera access needs a supported secure browser.");return;
- }
+ if(!navigator.mediaDevices?.getUserMedia){toast("Camera needs a supported secure browser.");return}
  startButton.disabled=true;statusDisplay.textContent="Requesting camera permission...";
  try{
   cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}});
   video.srcObject=cameraStream;await video.play();placeholder.style.display="none";
-  statusDisplay.textContent="Loading pose detection...";
-  await loadPose();
-  reps=0;phase="ready";sessionClaimed=false;sessionActive=true;lastRepTime=0;lastVideoTime=-1;
-  repDisplay.textContent="0";sessionInfo.textContent="Session active. Finish when you're ready to claim XP.";
-  stopButton.disabled=false;finishButton.disabled=false;
-  statusDisplay.textContent="Get into position. Waiting for movement.";
+  statusDisplay.textContent="Loading pose detector...";
+  await loadDetector();
+  reps=0;phase="ready";lastRepTime=0;lastVideoTime=-1;sessionStart=Date.now();sessionActive=true;
+  repDisplay.textContent="0";sessionInfo.textContent="Session active. Finish whenever you're ready.";
+  stopButton.disabled=false;finishButton.disabled=false;statusDisplay.textContent="Move into view. Waiting for movement.";
   detectLoop();
- }catch(error){
-  stopTracking(false);console.error(error);
-  statusDisplay.textContent="Could not start. Check camera permission and internet connection.";
+ }catch(e){
+  console.error(e);stopTracking(false);
+  statusDisplay.textContent="Could not start. Check camera permission and internet.";
   toast("Camera or pose detector could not start.");
  }finally{startButton.disabled=false}
 }
@@ -627,64 +709,71 @@ function detectLoop(){
   try{
    const result=landmarker.detectForVideo(video,performance.now());
    if(result.landmarks?.length)processPose(result.landmarks[0]);
-   else statusDisplay.textContent="Body not detected. Move into view.";
+   else statusDisplay.textContent="Body not detected. Move into camera view.";
   }catch(e){console.error(e)}
  }
  animationFrame=requestAnimationFrame(detectLoop);
 }
 function processPose(l){
- const chosen=bestSide(l);
- if(!chosen){statusDisplay.textContent="Move sideways so your body is visible.";return}
- const s=chosen.s;let a;
+ const s=chooseSide(l);if(!s){statusDisplay.textContent="Turn sideways and keep your body visible.";return}
+ let a;
  if(exercise==="pushup"){
-  const shoulder=visible(l,s.shoulder),elbow=visible(l,s.elbow),wrist=visible(l,s.wrist);
-  if(!shoulder||!elbow||!wrist){statusDisplay.textContent="Keep your arm visible.";return}
-  a=angle(shoulder,elbow,wrist);
-  if(a<95){phase="down";statusDisplay.textContent="Good! Return to your starting position."}
+  const sh=point(l,s.sh),el=point(l,s.el),wr=point(l,s.wr);
+  if(!sh||!el||!wr){statusDisplay.textContent="Keep your arm visible.";return}
+  a=angle(sh,el,wr);
+  if(a<95){phase="down";statusDisplay.textContent="Good. Return to your starting position."}
   else if(a>155&&phase==="down"){countRep();phase="ready";statusDisplay.textContent="Rep counted!"}
   else if(phase==="ready")statusDisplay.textContent="Ready. Lower with control.";
  }else{
-  const shoulder=visible(l,s.shoulder),hip=visible(l,s.hip),knee=visible(l,s.knee);
-  if(!shoulder||!hip||!knee){statusDisplay.textContent="Keep your upper body and knees visible.";return}
-  a=angle(shoulder,hip,knee);
-  if(a<85){phase="up";statusDisplay.textContent="Good! Return to your starting position."}
+  const sh=point(l,s.sh),hip=point(l,s.hip),knee=point(l,s.knee);
+  if(!sh||!hip||!knee){statusDisplay.textContent="Keep your upper body and knees visible.";return}
+  a=angle(sh,hip,knee);
+  if(a<85){phase="up";statusDisplay.textContent="Good. Return to your starting position."}
   else if(a>135&&phase==="up"){countRep();phase="ready";statusDisplay.textContent="Rep counted!"}
   else if(phase==="ready")statusDisplay.textContent="Ready. Move with control.";
  }
 }
 function countRep(){
- const now=Date.now();if(now-lastRepTime<700)return;
- lastRepTime=now;reps++;repDisplay.textContent=String(reps);
- sessionInfo.textContent=reps+" reps detected. Session reward: up to "+Math.min(reps*5,100)+" XP.";
+ const now=Date.now();if(now-lastRepTime<700)return;lastRepTime=now;reps++;
+ repDisplay.textContent=String(reps);
+ sessionInfo.textContent=reps+" reps detected. Up to "+Math.min(reps*5,100)+" XP available.";
 }
-function stopTracking(showMessage=true){
- if(animationFrame)cancelAnimationFrame(animationFrame);
- animationFrame=null;
+function stopTracking(show=true){
+ if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=null;
  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
- video.srcObject=null;placeholder.style.display="grid";
- stopButton.disabled=true;startButton.disabled=false;
- if(showMessage)statusDisplay.textContent="Camera stopped.";
+ video.srcObject=null;placeholder.style.display="grid";stopButton.disabled=true;startButton.disabled=false;
+ if(show)statusDisplay.textContent="Camera stopped.";
 }
 function finishSession(){
- if(!sessionActive||sessionClaimed)return;
- sessionClaimed=true;sessionActive=false;stopTracking(false);
+ if(!sessionActive)return;
+ sessionActive=false;stopTracking(false);
  const reward=Math.min(reps*5,100);
+ const minutes=Math.max(1,Math.round((Date.now()-sessionStart)/60000));
  if(reward>0){
-  const old=level();xp+=reward;saveProgress();checkLevelUp(old);
-  toast("Session complete! +"+reward+" XP");
+  const oldXP=xp;xp+=reward;saveProgress();
+  activityLog.push({date:new Date().toISOString(),xp:reward,category:"strength",minutes,type:"Tracker",reps});
+  saveActivity();
+  if(level()>Math.floor(oldXP/500)+1)toast("LEVEL UP! +1 skill point!");
+  else toast("Session complete! +"+reward+" XP");
  }else toast("No reps detected. No XP awarded.");
  sessionInfo.textContent="Last session: "+reps+" reps. "+reward+" XP awarded.";
- statusDisplay.textContent="Session finished. Great work!";
+ statusDisplay.textContent="Session finished.";
  finishButton.disabled=true;update();
 }
 startButton.addEventListener("click",startTracking);
 stopButton.addEventListener("click",()=>stopTracking());
 finishButton.addEventListener("click",finishSession);
 
+/* PROFILE */
+document.getElementById("saveUsername").addEventListener("click",()=>{
+ const value=document.getElementById("usernameInput").value.trim();
+ if(!value){toast("Enter a username.");return}
+ username=value.slice(0,18);saveUser();update();toast("Username saved!");
+});
+
 /* MAIN UPDATE */
 function update(){
- const lv=level(),progress=xp%500;
- const total=completed.length+customTasks.filter(t=>t.done).length;
+ const lv=level(),progress=xp%500,total=completed.length+customTasks.filter(t=>t.done).length;
  document.getElementById("homeUsername").textContent=username;
  document.getElementById("profileUsername").textContent=username;
  document.getElementById("homeLevel").textContent="LEVEL "+lv;
@@ -693,14 +782,13 @@ function update(){
  document.getElementById("totalXP").textContent=xp+" TOTAL XP";
  document.getElementById("nextLevel").textContent=(500-progress)+" XP TO NEXT LEVEL";
  document.getElementById("completed").textContent=total;
- document.getElementById("homePoints").textContent=availablePoints();
- document.getElementById("profileLevel").textContent="LEVEL "+lv;
- document.getElementById("profileXP").textContent=xp;
- document.getElementById("profileCompleted").textContent=total;
  document.getElementById("rankYourXP").textContent="You have "+xp+" XP.";
  document.getElementById("rankYourLevel").textContent="You are level "+lv+".";
+ document.getElementById("profileLevel").textContent="LEVEL "+lv;
+ document.getElementById("profileXP").textContent=xp;
+ document.getElementById("spentPoints").textContent=unlockedSkills.length;
  document.getElementById("usernameInput").value=username;
- renderDaily();renderCustom();renderSkills();renderWorkouts();
+ renderDaily();renderTasks();renderSkills();renderProgress();
 }
 update();
 </script>
