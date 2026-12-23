@@ -3,490 +3,142 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f20">
 <title>ASCEND | Level Up Your Life</title>
 
 <style>
 :root {
-  --bg: #080f20;
-  --panel: #101d35;
-  --panel2: #142442;
-  --blue: #238cff;
-  --cyan: #43d9ff;
-  --text: #f1f6ff;
-  --muted: #8da3c4;
-  --border: rgba(83,153,255,.18);
-  --green: #48e0a0;
-  --gold: #ffd36b;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at top, #142b50 0%, transparent 55%),
-    var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  padding-bottom: 100px;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-header {
-  padding: 28px 20px 12px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.logo {
-  font-size: 29px;
-  font-weight: 950;
-  letter-spacing: 5px;
-  background: linear-gradient(90deg, #fff, var(--cyan), var(--blue));
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.tagline {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 5px;
-}
-
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 12px 18px 30px;
-}
-
-.screen {
-  display: none;
-  animation: appear .25s ease;
-}
-
-.screen.active {
-  display: block;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-h2 {
-  font-size: 22px;
-  margin: 18px 0 14px;
-}
-
-h3 {
-  font-size: 16px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 6px;
-  line-height: 1.5;
-}
-
-.card {
-  background: linear-gradient(145deg, #142746, #0e1a30);
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  padding: 19px;
-  margin-bottom: 15px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.12);
-}
-
-.player-card {
-  background:
-    radial-gradient(circle at 90% 10%, rgba(35,140,255,.28), transparent 45%),
-    linear-gradient(145deg, #142d50, #101b32);
-}
-
-.player-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.avatar {
-  width: 53px;
-  height: 53px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #167dff, #35d5ff);
-  font-size: 25px;
-  box-shadow: 0 0 25px rgba(35,140,255,.3);
-}
-
-.player-name {
-  flex: 1;
-  min-width: 0;
-}
-
-.player-name h2 {
-  margin: 0;
-  font-size: 20px;
-}
-
-.level-pill {
-  border: 1px solid rgba(67,217,255,.35);
-  background: rgba(35,140,255,.12);
-  color: var(--cyan);
-  padding: 8px 11px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.xp-details {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 11px;
-  margin: 22px 0 9px;
-}
-
-.progress-track {
-  width: 100%;
-  height: 11px;
-  border-radius: 20px;
-  background: #071225;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, var(--blue), var(--cyan));
-  box-shadow: 0 0 15px rgba(35,140,255,.6);
-  transition: width .4s ease;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 17px;
-}
-
-.stat-number {
-  font-size: 26px;
-  font-weight: 900;
-  margin-top: 7px;
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 25px 0 13px;
-}
-
-.section-heading h2 {
-  margin: 0;
-}
-
-.section-heading span {
-  font-size: 10px;
-  color: var(--cyan);
-  letter-spacing: 2px;
-}
-
-.quest {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.quest:last-child {
-  border-bottom: 0;
-}
-
-.quest-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: rgba(35,140,255,.14);
-  font-size: 20px;
-}
-
-.quest-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.quest-title {
-  font-size: 13px;
-  font-weight: 750;
-  overflow-wrap: anywhere;
-}
-
-.reward {
-  color: var(--cyan);
-  font-size: 11px;
-  margin-top: 5px;
-  font-weight: 700;
-}
-
-button.primary {
-  background: linear-gradient(100deg, #167aff, #20bfff);
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 11px;
-  font-weight: 850;
-  box-shadow: 0 5px 15px rgba(35,140,255,.18);
-}
-
-button.primary:disabled {
-  background: #243754;
-  color: #8da3c4;
-  box-shadow: none;
-  cursor: default;
-}
-
-button.secondary {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--cyan);
-  border-radius: 9px;
-  padding: 9px 11px;
-  font-size: 11px;
-}
-
-button.danger {
-  color: #ff9292;
-  border-color: rgba(255,120,120,.25);
-}
-
-.custom-form {
-  display: grid;
-  gap: 11px;
-  margin-top: 16px;
-}
-
-.custom-form input,
-.search-input {
-  width: 100%;
-  background: #09152a;
-  border: 1px solid var(--border);
-  color: white;
-  border-radius: 11px;
-  padding: 13px;
-  outline: none;
-  font-size: 13px;
-}
-
-.custom-form input:focus,
-.search-input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(35,140,255,.12);
-}
-
-.custom-form label {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.custom-task {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.custom-task:last-child {
-  border-bottom: 0;
-}
-
-.custom-task .quest-info {
-  flex: 1;
-}
-
-.custom-actions {
-  display: flex;
-  gap: 6px;
-}
-
-.empty {
-  text-align: center;
-  padding: 25px 10px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.rank-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.rank-row:last-child {
-  border-bottom: 0;
-}
-
-.rank-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.rank-number {
-  font-size: 20px;
-  width: 28px;
-  text-align: center;
-}
-
-.rank-xp {
-  color: var(--cyan);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.demo-note {
-  color: var(--muted);
-  font-size: 11px;
-  text-align: center;
-  margin-top: 12px;
-  line-height: 1.5;
-}
-
-.profile-avatar {
-  width: 76px;
-  height: 76px;
-  display: grid;
-  place-items: center;
-  margin: 5px auto 15px;
-  border-radius: 23px;
-  background: linear-gradient(135deg, #167dff, #35d5ff);
-  font-size: 37px;
-}
-
-.profile-center {
-  text-align: center;
-}
-
-.profile-center h2 {
-  margin: 0;
-}
-
-.profile-edit {
-  display: grid;
-  gap: 10px;
-  margin-top: 17px;
-}
-
-.bottom-nav {
-  position: fixed;
-  z-index: 10;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: rgba(8,15,32,.94);
-  backdrop-filter: blur(18px);
-  border-top: 1px solid var(--border);
-  padding: 11px 8px max(15px, env(safe-area-inset-bottom));
-}
-
-.nav-button {
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.nav-button .nav-icon {
-  font-size: 19px;
-}
-
-.nav-button.active {
-  color: var(--cyan);
-}
-
-.toast {
-  position: fixed;
-  z-index: 20;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #16385d;
-  border: 1px solid rgba(67,217,255,.4);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 12px;
-  font-size: 12px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.3);
-  display: none;
-  max-width: 90%;
-  text-align: center;
-}
-
-@media (min-width: 600px) {
-  main { padding-top: 20px; }
-  header { padding-top: 35px; }
-}
+  --bg:#080f20;--panel:#101d35;--blue:#238cff;
+  --cyan:#43d9ff;--text:#f1f6ff;--muted:#8da3c4;
+  --border:rgba(83,153,255,.2);--green:#48e0a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:radial-gradient(ellipse at top,#142b50,transparent 55%),var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding-bottom:100px
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{padding:28px 20px 12px;max-width:700px;margin:auto}
+.logo{
+  font-size:29px;font-weight:950;letter-spacing:5px;
+  background:linear-gradient(90deg,#fff,var(--cyan),var(--blue));
+  -webkit-background-clip:text;color:transparent
+}
+.tagline{color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}
+main{max-width:700px;margin:auto;padding:12px 18px 30px}
+.screen{display:none;animation:appear .25s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:18px 0 14px}
+h3{font-size:16px}
+.subtitle{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.5}
+.card{
+  background:linear-gradient(145deg,#142746,#0e1a30);
+  border:1px solid var(--border);border-radius:19px;padding:19px;
+  margin-bottom:15px;box-shadow:0 12px 35px rgba(0,0,0,.12)
+}
+.player-card{
+  background:radial-gradient(circle at 90% 10%,rgba(35,140,255,.28),transparent 45%),linear-gradient(145deg,#142d50,#101b32)
+}
+.player-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.avatar,.profile-avatar{
+  display:grid;place-items:center;border-radius:16px;
+  background:linear-gradient(135deg,#167dff,#35d5ff);
+  box-shadow:0 0 25px rgba(35,140,255,.3)
+}
+.avatar{width:53px;height:53px;font-size:25px}
+.player-name{flex:1;min-width:0}
+.player-name h2{margin:0;font-size:20px}
+.level-pill{border:1px solid rgba(67,217,255,.35);background:rgba(35,140,255,.12);color:var(--cyan);padding:8px 11px;border-radius:12px;font-size:11px;font-weight:800}
+.xp-details{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:22px 0 9px}
+.progress-track{width:100%;height:11px;border-radius:20px;background:#071225;overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px}
+.stat-number{font-size:26px;font-weight:900;margin-top:7px}
+.stat-label{color:var(--muted);font-size:11px;letter-spacing:1px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+.section-heading h2{margin:0}
+.section-heading span{font-size:10px;color:var(--cyan);letter-spacing:2px}
+.quest,.custom-task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.quest:last-child,.custom-task:last-child{border-bottom:0}
+.quest-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(35,140,255,.14);font-size:20px}
+.quest-info{flex:1;min-width:0}
+.quest-title{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.reward{color:var(--cyan);font-size:11px;margin-top:5px;font-weight:700}
+.primary{background:linear-gradient(100deg,#167aff,#20bfff);color:white;border:0;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:850}
+.primary:disabled{background:#243754;color:#8da3c4;cursor:default}
+.secondary{background:transparent;border:1px solid var(--border);color:var(--cyan);border-radius:9px;padding:9px 11px;font-size:11px}
+.danger{color:#ff9292;border-color:rgba(255,120,120,.25)}
+.custom-form,.profile-edit{display:grid;gap:11px;margin-top:16px}
+.custom-form input,.search-input{
+  width:100%;background:#09152a;border:1px solid var(--border);
+  color:white;border-radius:11px;padding:13px;outline:none;font-size:13px
+}
+.custom-form input:focus,.search-input:focus{border-color:var(--blue)}
+.custom-form label{color:var(--muted);font-size:11px}
+.custom-actions{display:flex;gap:6px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
+.rank-row{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--border)}
+.rank-left{display:flex;align-items:center;gap:12px}
+.rank-number{font-size:20px;width:28px;text-align:center}
+.rank-xp{color:var(--cyan);font-size:12px;font-weight:800}
+.demo-note{color:var(--muted);font-size:11px;text-align:center;margin-top:12px;line-height:1.5}
+.profile-avatar{width:76px;height:76px;margin:5px auto 15px;border-radius:23px;font-size:37px}
+.profile-center{text-align:center}
+.profile-center h2{margin:0}
+.bottom-nav{
+  position:fixed;z-index:10;bottom:0;left:0;width:100%;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:rgba(8,15,32,.95);backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);padding:11px 5px max(15px,env(safe-area-inset-bottom))
+}
+.nav-button{background:transparent;border:0;color:var(--muted);display:grid;justify-items:center;gap:5px;font-size:10px;font-weight:700}
+.nav-icon{font-size:19px}
+.nav-button.active{color:var(--cyan)}
+.toast{
+  position:fixed;z-index:20;bottom:95px;left:50%;transform:translateX(-50%);
+  background:#16385d;border:1px solid rgba(67,217,255,.4);color:white;
+  padding:12px 18px;border-radius:12px;font-size:12px;display:none;
+  max-width:90%;text-align:center
+}
+/* BODY TRACKER */
+.tracker-video-wrap{
+  position:relative;background:#030914;border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;aspect-ratio:4/3;margin-top:15px
+}
+#cameraVideo{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.camera-placeholder{
+  position:absolute;inset:0;display:grid;place-items:center;
+  text-align:center;color:var(--muted);padding:20px;font-size:13px
+}
+.tracker-count{
+  text-align:center;font-size:65px;font-weight:950;
+  color:var(--cyan);text-shadow:0 0 25px rgba(67,217,255,.3);
+  line-height:1.1;margin:15px 0 5px
+}
+.tracker-status{text-align:center;color:var(--muted);font-size:12px;min-height:20px}
+.tracker-buttons{display:flex;gap:9px;margin-top:15px}
+.tracker-buttons button{flex:1}
+.exercise-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.exercise-option{padding:15px 8px;background:#09152a;color:var(--muted);border:1px solid var(--border);border-radius:12px;font-weight:800}
+.exercise-option.selected{color:var(--cyan);border-color:var(--blue);background:rgba(35,140,255,.13)}
+.camera-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(min-width:600px){main{padding-top:20px}header{padding-top:35px}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">ASCEND</div>
   <div class="tagline">LEVEL UP YOUR LIFE</div>
 </header>
 
 <main>
-
-<!-- HOME -->
 <section id="home" class="screen active">
-
   <div class="card player-card">
     <div class="player-top">
       <div class="avatar">⚡</div>
@@ -496,592 +148,471 @@ button.danger {
       </div>
       <div class="level-pill" id="homeLevel">LEVEL 1</div>
     </div>
-
-    <div class="xp-details">
-      <span>EXPERIENCE</span>
-      <span id="xpText">0 / 500 XP</span>
-    </div>
-
-    <div class="progress-track">
-      <div class="progress-fill" id="xpBar"></div>
-    </div>
-
-    <div class="xp-details">
-      <span id="totalXP">0 TOTAL XP</span>
-      <span id="nextLevel">500 XP TO NEXT LEVEL</span>
-    </div>
+    <div class="xp-details"><span>EXPERIENCE</span><span id="xpText">0 / 500 XP</span></div>
+    <div class="progress-track"><div class="progress-fill" id="xpBar"></div></div>
+    <div class="xp-details"><span id="totalXP">0 TOTAL XP</span><span id="nextLevel">500 XP TO NEXT LEVEL</span></div>
   </div>
-
   <div class="stats">
-    <div class="stat">
-      <div class="stat-label">QUESTS COMPLETED</div>
-      <div class="stat-number" id="completed">0</div>
-    </div>
-    <div class="stat">
-      <div class="stat-label">CURRENT LEVEL</div>
-      <div class="stat-number" id="levelStat">1</div>
-    </div>
+    <div class="stat"><div class="stat-label">QUESTS COMPLETED</div><div class="stat-number" id="completed">0</div></div>
+    <div class="stat"><div class="stat-label">CURRENT LEVEL</div><div class="stat-number" id="levelStat">1</div></div>
   </div>
-
-  <div class="section-heading">
-    <h2>Daily Missions</h2>
-    <span>YOUR QUESTS</span>
-  </div>
-
+  <div class="section-heading"><h2>Daily Missions</h2><span>YOUR QUESTS</span></div>
   <div class="card" id="homeQuestList"></div>
-
-  <div class="card">
-    <h3>Keep Moving Forward</h3>
-    <div class="subtitle">
-      Small actions build big results. Complete your missions,
-      earn XP, and keep progressing.
-    </div>
-  </div>
-
+  <div class="card"><h3>Keep Moving Forward</h3><div class="subtitle">Small actions build big results. Complete missions, earn XP, and keep progressing.</div></div>
 </section>
 
-<!-- QUESTS -->
 <section id="quests" class="screen">
-
-  <div class="section-heading">
-    <h2>Daily Quests</h2>
-    <span>MISSIONS</span>
-  </div>
-
+  <div class="section-heading"><h2>Daily Quests</h2><span>MISSIONS</span></div>
   <div class="card" id="dailyQuestList"></div>
-
-  <div class="section-heading">
-    <h2>Custom Tasks</h2>
-    <span>YOUR MISSIONS</span>
-  </div>
-
+  <div class="section-heading"><h2>Custom Tasks</h2><span>YOUR MISSIONS</span></div>
   <div class="card">
     <h3>Create a Custom Task</h3>
-    <div class="subtitle">
-      Create your own mission and choose its XP reward.
-    </div>
-
+    <div class="subtitle">Create your own mission and choose its XP reward.</div>
     <form class="custom-form" id="customForm">
       <label for="customName">TASK NAME</label>
-      <input id="customName" type="text"
-        maxlength="45" placeholder="Example: Practice trumpet"
-        required>
-
+      <input id="customName" maxlength="45" placeholder="Example: Practice trumpet" required>
       <label for="customXP">XP REWARD (5–200)</label>
-      <input id="customXP" type="number"
-        min="5" max="200" step="5" value="25" required>
-
-      <button class="primary" type="submit">
-        + ADD CUSTOM TASK
-      </button>
+      <input id="customXP" type="number" min="5" max="200" step="5" value="25" required>
+      <button class="primary" type="submit">+ ADD CUSTOM TASK</button>
     </form>
   </div>
-
   <div class="card">
-    <div class="section-heading" style="margin-top:0">
-      <h3>Your Custom Missions</h3>
-      <span id="customCount">0 TASKS</span>
-    </div>
+    <div class="section-heading" style="margin-top:0"><h3>Your Custom Missions</h3><span id="customCount">0 TASKS</span></div>
     <div id="customTaskList"></div>
   </div>
-
 </section>
 
-<!-- RANKS -->
-<section id="ranks" class="screen">
-
-  <div class="section-heading">
-    <h2>Global Rankings</h2>
-    <span>WORLDWIDE</span>
+<section id="tracker" class="screen">
+  <div class="section-heading"><h2>Body Tracker</h2><span>LIVE REP COUNT</span></div>
+  <div class="card">
+    <h3>Choose Your Exercise</h3>
+    <div class="subtitle">Position your phone so your body is visible from the side.</div>
+    <div class="exercise-select">
+      <button class="exercise-option selected" id="pushupChoice">💪 Push-ups</button>
+      <button class="exercise-option" id="situpChoice">🔥 Sit-ups</button>
+    </div>
+    <div class="tracker-video-wrap">
+      <video id="cameraVideo" autoplay muted playsinline></video>
+      <div class="camera-placeholder" id="cameraPlaceholder">
+        Camera is off.<br>Press Start Camera when you're ready.
+      </div>
+    </div>
+    <div class="tracker-count" id="repCount">0</div>
+    <div class="tracker-status" id="trackerStatus">Ready when you are.</div>
+    <div class="tracker-buttons">
+      <button class="primary" id="startCamera">START CAMERA</button>
+      <button class="secondary" id="stopCamera" disabled>STOP</button>
+    </div>
+    <div class="camera-note">
+      Camera permission is requested only when you start. Pose detection runs on your device; video is not recorded or uploaded by this tracker. Good lighting and a side view help accuracy.
+    </div>
   </div>
+  <div class="card">
+    <h3>Session Rewards</h3>
+    <div class="subtitle" id="sessionInfo">Complete a session to earn XP. Rewards are limited to 100 XP per session.</div>
+    <button class="primary" id="finishSession" style="width:100%;margin-top:14px" disabled>FINISH SESSION & CLAIM XP</button>
+  </div>
+  <div class="card">
+    <h3>Exercise safely</h3>
+    <div class="subtitle">Use comfortable movements, take breaks, and stop if you feel pain, dizzy, or unusually tired. The counter is an estimate and may miss or miscount reps.</div>
+  </div>
+</section>
 
+<section id="ranks" class="screen">
+  <div class="section-heading"><h2>Global Rankings</h2><span>WORLDWIDE</span></div>
   <div class="card">
     <h3>🏆 ASCEND Leaderboard</h3>
-    <div class="subtitle">
-      The worldwide competition starts when online player accounts
-      are connected.
-    </div>
-
+    <div class="subtitle">The worldwide competition starts when online player accounts are connected.</div>
     <div style="margin-top:18px">
-      <div class="rank-row">
-        <div class="rank-left">
-          <div class="rank-number">🥇</div>
-          <div class="quest-title">Player One</div>
-        </div>
-        <div class="rank-xp">DEMO</div>
-      </div>
-      <div class="rank-row">
-        <div class="rank-left">
-          <div class="rank-number">🥈</div>
-          <div class="quest-title">Player Two</div>
-        </div>
-        <div class="rank-xp">DEMO</div>
-      </div>
-      <div class="rank-row">
-        <div class="rank-left">
-          <div class="rank-number">🥉</div>
-          <div class="quest-title">Player Three</div>
-        </div>
-        <div class="rank-xp">DEMO</div>
-      </div>
+      <div class="rank-row"><div class="rank-left"><div class="rank-number">🥇</div><div class="quest-title">Player One</div></div><div class="rank-xp">DEMO</div></div>
+      <div class="rank-row"><div class="rank-left"><div class="rank-number">🥈</div><div class="quest-title">Player Two</div></div><div class="rank-xp">DEMO</div></div>
+      <div class="rank-row"><div class="rank-left"><div class="rank-number">🥉</div><div class="quest-title">Player Three</div></div><div class="rank-xp">DEMO</div></div>
     </div>
-
-    <div class="demo-note">
-      These are example entries, not real player rankings.
-      A shared database is needed for live global scores.
-    </div>
+    <div class="demo-note">Example entries only, not real player rankings.</div>
   </div>
-
-  <div class="card">
-    <h3>Your Progress</h3>
-    <div class="subtitle" id="rankYourXP">You have 0 XP.</div>
-    <div class="subtitle" id="rankYourLevel">You are level 1.</div>
-  </div>
-
+  <div class="card"><h3>Your Progress</h3><div class="subtitle" id="rankYourXP">You have 0 XP.</div><div class="subtitle" id="rankYourLevel">You are level 1.</div></div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="screen">
-
-  <div class="section-heading">
-    <h2>Player Profile</h2>
-    <span>YOUR IDENTITY</span>
-  </div>
-
+  <div class="section-heading"><h2>Player Profile</h2><span>YOUR IDENTITY</span></div>
   <div class="card profile-center">
     <div class="profile-avatar">⚡</div>
     <h2 id="profileUsername">ASCENDER</h2>
     <div class="subtitle" id="profileLevel">LEVEL 1</div>
-
     <div class="stats" style="margin-top:20px;text-align:left">
-      <div class="stat">
-        <div class="stat-label">TOTAL XP</div>
-        <div class="stat-number" id="profileXP">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">COMPLETED</div>
-        <div class="stat-number" id="profileCompleted">0</div>
-      </div>
+      <div class="stat"><div class="stat-label">TOTAL XP</div><div class="stat-number" id="profileXP">0</div></div>
+      <div class="stat"><div class="stat-label">COMPLETED</div><div class="stat-number" id="profileCompleted">0</div></div>
     </div>
-
     <div class="profile-edit">
       <label class="stat-label" for="usernameInput">PLAYER USERNAME</label>
-      <input class="search-input" id="usernameInput"
-        maxlength="18" placeholder="Choose a username">
-      <button class="primary" id="saveUsername">
-        SAVE USERNAME
-      </button>
+      <input class="search-input" id="usernameInput" maxlength="18" placeholder="Choose a username">
+      <button class="primary" id="saveUsername">SAVE USERNAME</button>
     </div>
   </div>
-
-  <div class="card">
-    <h3>About ASCEND</h3>
-    <div class="subtitle">
-      Build yourself. Level up. Keep climbing.
-      Your progress is saved in this browser.
-    </div>
-  </div>
-
+  <div class="card"><h3>About ASCEND</h3><div class="subtitle">Build yourself. Level up. Keep climbing.</div></div>
 </section>
-
 </main>
 
-<!-- NAVIGATION -->
 <nav class="bottom-nav">
-  <button class="nav-button active" data-screen="home">
-    <span class="nav-icon">⌂</span>
-    Home
-  </button>
-  <button class="nav-button" data-screen="quests">
-    <span class="nav-icon">⚔</span>
-    Quests
-  </button>
-  <button class="nav-button" data-screen="ranks">
-    <span class="nav-icon">🏆</span>
-    Ranks
-  </button>
-  <button class="nav-button" data-screen="profile">
-    <span class="nav-icon">👤</span>
-    Profile
-  </button>
+  <button class="nav-button active" data-screen="home"><span class="nav-icon">⌂</span>Home</button>
+  <button class="nav-button" data-screen="quests"><span class="nav-icon">⚔</span>Quests</button>
+  <button class="nav-button" data-screen="tracker"><span class="nav-icon">📷</span>Tracker</button>
+  <button class="nav-button" data-screen="ranks"><span class="nav-icon">🏆</span>Ranks</button>
+  <button class="nav-button" data-screen="profile"><span class="nav-icon">👤</span>Profile</button>
 </nav>
-
 <div class="toast" id="toast"></div>
 
-<script>
+<script type="module">
 "use strict";
 
-/* ==================================
-   ASCEND DATA
-   Existing XP and quest keys preserved
-================================== */
-
-const DAILY_QUESTS = [
-  { id: "movement", name: "Movement", description: "Complete some healthy movement.", xp: 50, icon: "🏃" },
-  { id: "hydration", name: "Hydration", description: "Remember to drink water.", xp: 25, icon: "💧" },
-  { id: "strength", name: "Strength", description: "Complete a suitable strength activity.", xp: 75, icon: "💪" },
-  { id: "recovery", name: "Recovery", description: "Make time for rest and recovery.", xp: 50, icon: "🌙" }
+/* EXISTING ASCEND STORAGE */
+const DAILY_QUESTS=[
+{id:"movement",name:"Movement",description:"Complete some healthy movement.",xp:50,icon:"🏃"},
+{id:"hydration",name:"Hydration",description:"Remember to drink water.",xp:25,icon:"💧"},
+{id:"strength",name:"Strength",description:"Complete a suitable strength activity.",xp:75,icon:"💪"},
+{id:"recovery",name:"Recovery",description:"Make time for rest and recovery.",xp:50,icon:"🌙"}
 ];
 
-function readJSON(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : JSON.parse(value);
-  } catch (error) {
-    return fallback;
-  }
+function readJSON(key,fallback){
+  try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}
+  catch{return fallback}
 }
 
-let xp = Math.max(0, Number(localStorage.getItem("ascendXP")) || 0);
+let xp=Math.max(0,Number(localStorage.getItem("ascendXP"))||0);
+let completed=readJSON("ascendCompleted",[]);
+if(!Array.isArray(completed))completed=[];
+let customTasks=readJSON("ascendCustomTasks",[]);
+if(!Array.isArray(customTasks))customTasks=[];
+let username=localStorage.getItem("ascendUsername")||"ASCENDER";
 
-let completed = readJSON("ascendCompleted", []);
-if (!Array.isArray(completed)) completed = [];
-
-let customTasks = readJSON("ascendCustomTasks", []);
-if (!Array.isArray(customTasks)) customTasks = [];
-
-let username = localStorage.getItem("ascendUsername") || "ASCENDER";
-
-function saveProgress() {
-  localStorage.setItem("ascendXP", String(xp));
-  localStorage.setItem("ascendCompleted", JSON.stringify(completed));
+function saveProgress(){
+  localStorage.setItem("ascendXP",String(xp));
+  localStorage.setItem("ascendCompleted",JSON.stringify(completed));
 }
-
-function saveCustomTasks() {
-  localStorage.setItem("ascendCustomTasks", JSON.stringify(customTasks));
-}
-
-function saveUsername() {
-  localStorage.setItem("ascendUsername", username);
-}
-
-/* ==================================
-   LEVEL SYSTEM
-================================== */
-
-function getLevel() {
-  return Math.floor(xp / 500) + 1;
-}
-
-function getLevelProgress() {
-  return xp % 500;
-}
-
-/* ==================================
-   NOTIFICATIONS
-================================== */
+function saveCustomTasks(){localStorage.setItem("ascendCustomTasks",JSON.stringify(customTasks))}
+function saveUsername(){localStorage.setItem("ascendUsername",username)}
+function getLevel(){return Math.floor(xp/500)+1}
+function getProgress(){return xp%500}
 
 let toastTimer;
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.style.display = "block";
-
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;toast.style.display="block";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 2300);
+  toastTimer=setTimeout(()=>toast.style.display="none",2300);
 }
 
-/* ==================================
-   NAVIGATION
-================================== */
-
-document.querySelectorAll(".nav-button").forEach(button => {
-  button.addEventListener("click", () => {
-    const target = button.dataset.screen;
-
-    document.querySelectorAll(".screen").forEach(screen => {
-      screen.classList.toggle("active", screen.id === target);
-    });
-
-    document.querySelectorAll(".nav-button").forEach(nav => {
-      nav.classList.toggle("active", nav === button);
-    });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+/* NAVIGATION */
+document.querySelectorAll(".nav-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const target=button.dataset.screen;
+    document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===target));
+    document.querySelectorAll(".nav-button").forEach(n=>n.classList.toggle("active",n===button));
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(target!=="tracker"&&cameraStream)stopTracking(false);
     update();
   });
 });
 
-/* ==================================
-   DAILY QUESTS
-================================== */
-
-function claimDailyQuest(id) {
-  if (completed.includes(id)) {
-    showToast("You've already claimed this quest!");
-    return;
-  }
-
-  const quest = DAILY_QUESTS.find(item => item.id === id);
-  if (!quest) return;
-
-  completed.push(id);
-  xp += quest.xp;
-
-  saveProgress();
-  update();
-
-  showToast("+" + quest.xp + " XP earned!");
-  checkLevelUp();
+/* DAILY QUESTS */
+function claimDailyQuest(id){
+  if(completed.includes(id)){showToast("Already claimed!");return}
+  const quest=DAILY_QUESTS.find(q=>q.id===id);
+  if(!quest)return;
+  const oldLevel=getLevel();
+  completed.push(id);xp+=quest.xp;saveProgress();update();
+  showToast("+"+quest.xp+" XP earned!");
+  checkLevelUp(oldLevel);
+}
+function createDailyQuest(quest){
+  const done=completed.includes(quest.id);
+  const row=document.createElement("div");row.className="quest";
+  const icon=document.createElement("div");icon.className="quest-icon";icon.textContent=quest.icon;
+  const info=document.createElement("div");info.className="quest-info";
+  const title=document.createElement("div");title.className="quest-title";title.textContent=quest.name;
+  const desc=document.createElement("div");desc.className="subtitle";desc.textContent=quest.description;
+  const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+quest.xp+" XP";
+  info.append(title,desc,reward);
+  const btn=document.createElement("button");btn.className="primary";btn.textContent=done?"Done ✓":"Claim";btn.disabled=done;btn.onclick=()=>claimDailyQuest(quest.id);
+  row.append(icon,info,btn);return row;
+}
+function renderDaily(){
+  const home=document.getElementById("homeQuestList"),list=document.getElementById("dailyQuestList");
+  home.replaceChildren();list.replaceChildren();
+  DAILY_QUESTS.forEach(q=>{home.append(createDailyQuest(q));list.append(createDailyQuest(q))});
 }
 
-function createDailyQuestElement(quest) {
-  const isDone = completed.includes(quest.id);
-
-  const row = document.createElement("div");
-  row.className = "quest";
-
-  const icon = document.createElement("div");
-  icon.className = "quest-icon";
-  icon.textContent = quest.icon;
-
-  const info = document.createElement("div");
-  info.className = "quest-info";
-
-  const title = document.createElement("div");
-  title.className = "quest-title";
-  title.textContent = quest.name;
-
-  const reward = document.createElement("div");
-  reward.className = "reward";
-  reward.textContent = "+" + quest.xp + " XP";
-
-  const description = document.createElement("div");
-  description.className = "subtitle";
-  description.textContent = quest.description;
-
-  info.append(title, description, reward);
-
-  const button = document.createElement("button");
-  button.className = "primary";
-  button.textContent = isDone ? "Done ✓" : "Claim";
-  button.disabled = isDone;
-  button.addEventListener("click", () => claimDailyQuest(quest.id));
-
-  row.append(icon, info, button);
-  return row;
-}
-
-function renderDailyQuests() {
-  const homeList = document.getElementById("homeQuestList");
-  const dailyList = document.getElementById("dailyQuestList");
-
-  homeList.replaceChildren();
-  dailyList.replaceChildren();
-
-  DAILY_QUESTS.forEach(quest => {
-    homeList.appendChild(createDailyQuestElement(quest));
-    dailyList.appendChild(createDailyQuestElement(quest));
-  });
-}
-
-/* ==================================
-   CUSTOM TASKS
-================================== */
-
-function addCustomTask(event) {
+/* CUSTOM TASKS */
+function addCustomTask(event){
   event.preventDefault();
-
-  const nameInput = document.getElementById("customName");
-  const xpInput = document.getElementById("customXP");
-
-  const name = nameInput.value.trim();
-  const reward = Number(xpInput.value);
-
-  if (!name) {
-    showToast("Please enter a task name.");
-    return;
-  }
-
-  if (!Number.isInteger(reward) || reward < 5 || reward > 200) {
-    showToast("XP reward must be between 5 and 200.");
-    return;
-  }
-
-  customTasks.push({
-    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    name: name,
-    xp: reward,
-    done: false
-  });
-
-  saveCustomTasks();
-
-  nameInput.value = "";
-  xpInput.value = "25";
-
-  update();
-  showToast("Custom task added!");
+  const name=document.getElementById("customName").value.trim();
+  const reward=Number(document.getElementById("customXP").value);
+  if(!name){showToast("Enter a task name.");return}
+  if(!Number.isInteger(reward)||reward<5||reward>200){showToast("XP must be 5–200.");return}
+  customTasks.push({id:Date.now()+"-"+Math.random(),name,xp:reward,done:false});
+  saveCustomTasks();document.getElementById("customName").value="";
+  document.getElementById("customXP").value="25";update();showToast("Custom task added!");
 }
-
-function claimCustomTask(id) {
-  const task = customTasks.find(item => item.id === id);
-
-  if (!task || task.done) return;
-
-  task.done = true;
-  xp += task.xp;
-
-  saveCustomTasks();
-  saveProgress();
-  update();
-
-  showToast("+" + task.xp + " XP earned!");
-  checkLevelUp();
+function claimCustomTask(id){
+  const task=customTasks.find(t=>t.id===id);
+  if(!task||task.done)return;
+  const oldLevel=getLevel();task.done=true;xp+=task.xp;
+  saveCustomTasks();saveProgress();update();showToast("+"+task.xp+" XP earned!");checkLevelUp(oldLevel);
 }
-
-function deleteCustomTask(id) {
-  const confirmed = confirm("Delete this custom task?");
-  if (!confirmed) return;
-
-  customTasks = customTasks.filter(item => item.id !== id);
-  saveCustomTasks();
-  update();
-
-  showToast("Task deleted.");
+function deleteCustomTask(id){
+  if(!confirm("Delete this custom task?"))return;
+  customTasks=customTasks.filter(t=>t.id!==id);saveCustomTasks();update();showToast("Task deleted.");
 }
-
-function renderCustomTasks() {
-  const list = document.getElementById("customTaskList");
-  const count = document.getElementById("customCount");
-
+function renderCustom(){
+  const list=document.getElementById("customTaskList");
   list.replaceChildren();
-  count.textContent = customTasks.length + " TASKS";
-
-  if (customTasks.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "No custom tasks yet. Create your first mission above!";
-    list.appendChild(empty);
-    return;
-  }
-
-  customTasks.forEach(task => {
-    const row = document.createElement("div");
-    row.className = "custom-task";
-
-    const info = document.createElement("div");
-    info.className = "quest-info";
-
-    const title = document.createElement("div");
-    title.className = "quest-title";
-    title.textContent = task.name;
-
-    const reward = document.createElement("div");
-    reward.className = "reward";
-    reward.textContent = "+" + task.xp + " XP";
-
-    info.append(title, reward);
-
-    const actions = document.createElement("div");
-    actions.className = "custom-actions";
-
-    const claim = document.createElement("button");
-    claim.className = "primary";
-    claim.textContent = task.done ? "Done ✓" : "Claim";
-    claim.disabled = task.done;
-    claim.addEventListener("click", () => claimCustomTask(task.id));
-
-    const remove = document.createElement("button");
-    remove.className = "secondary danger";
-    remove.textContent = "✕";
-    remove.setAttribute("aria-label", "Delete " + task.name);
-    remove.addEventListener("click", () => deleteCustomTask(task.id));
-
-    actions.append(claim, remove);
-    row.append(info, actions);
-    list.appendChild(row);
+  document.getElementById("customCount").textContent=customTasks.length+" TASKS";
+  if(!customTasks.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No custom tasks yet. Create your first mission!";list.append(empty);return}
+  customTasks.forEach(task=>{
+    const row=document.createElement("div");row.className="custom-task";
+    const info=document.createElement("div");info.className="quest-info";
+    const title=document.createElement("div");title.className="quest-title";title.textContent=task.name;
+    const reward=document.createElement("div");reward.className="reward";reward.textContent="+"+task.xp+" XP";
+    info.append(title,reward);
+    const actions=document.createElement("div");actions.className="custom-actions";
+    const claim=document.createElement("button");claim.className="primary";claim.textContent=task.done?"Done ✓":"Claim";claim.disabled=task.done;claim.onclick=()=>claimCustomTask(task.id);
+    const del=document.createElement("button");del.className="secondary danger";del.textContent="✕";del.setAttribute("aria-label","Delete "+task.name);del.onclick=()=>deleteCustomTask(task.id);
+    actions.append(claim,del);row.append(info,actions);list.append(row);
   });
 }
 
-/* ==================================
-   LEVEL-UP
-================================== */
-
-function checkLevelUp() {
-  const newLevel = getLevel();
-
-  if (newLevel > oldLevel) {
-    showToast("LEVEL UP! You reached level " + newLevel + "!");
-  }
-
-  oldLevel = newLevel;
-}
-
-let oldLevel = getLevel();
-
-/* ==================================
-   PROFILE
-================================== */
-
-document.getElementById("saveUsername").addEventListener("click", () => {
-  const input = document.getElementById("usernameInput");
-  const newName = input.value.trim();
-
-  if (!newName) {
-    showToast("Enter a username first.");
-    return;
-  }
-
-  if (newName.length > 18) {
-    showToast("Username is too long.");
-    return;
-  }
-
-  username = newName;
-  saveUsername();
-  update();
-
-  showToast("Username saved!");
+/* PROFILE */
+document.getElementById("customForm").addEventListener("submit",addCustomTask);
+document.getElementById("saveUsername").addEventListener("click",()=>{
+  const name=document.getElementById("usernameInput").value.trim();
+  if(!name){showToast("Enter a username.");return}
+  username=name.slice(0,18);saveUsername();update();showToast("Username saved!");
 });
 
-document.getElementById("customForm").addEventListener("submit", addCustomTask);
-
-/* ==================================
-   MAIN UPDATE
-================================== */
-
-function update() {
-  const level = getLevel();
-  const progress = getLevelProgress();
-  const totalCompleted =
-    completed.length + customTasks.filter(task => task.done).length;
-
-  document.getElementById("homeUsername").textContent = username;
-  document.getElementById("profileUsername").textContent = username;
-
-  document.getElementById("homeLevel").textContent = "LEVEL " + level;
-  document.getElementById("levelStat").textContent = level;
-  document.getElementById("profileLevel").textContent = "LEVEL " + level;
-
-  document.getElementById("xpText").textContent = progress + " / 500 XP";
-  document.getElementById("xpBar").style.width = (progress / 500 * 100) + "%";
-
-  document.getElementById("totalXP").textContent = xp + " TOTAL XP";
-  document.getElementById("nextLevel").textContent = (500 - progress) + " XP TO NEXT LEVEL";
-
-  document.getElementById("completed").textContent = totalCompleted;
-  document.getElementById("profileCompleted").textContent = totalCompleted;
-  document.getElementById("profileXP").textContent = xp;
-
-  document.getElementById("rankYourXP").textContent = "You have " + xp + " XP.";
-  document.getElementById("rankYourLevel").textContent = "You are level " + level + ".";
-
-  document.getElementById("usernameInput").value = username;
-
-  renderDailyQuests();
-  renderCustomTasks();
+/* LEVEL UP */
+function checkLevelUp(oldLevel){
+  if(getLevel()>oldLevel)showToast("LEVEL UP! You reached level "+getLevel()+"!");
 }
 
-/* ==================================
-   START APP
-================================== */
+/* BODY TRACKER */
+const video=document.getElementById("cameraVideo");
+const placeholder=document.getElementById("cameraPlaceholder");
+const repDisplay=document.getElementById("repCount");
+const statusDisplay=document.getElementById("trackerStatus");
+const sessionInfo=document.getElementById("sessionInfo");
+const startButton=document.getElementById("startCamera");
+const stopButton=document.getElementById("stopCamera");
+const finishButton=document.getElementById("finishSession");
 
+let exercise="pushup";
+let cameraStream=null;
+let landmarker=null;
+let animationFrame=null;
+let lastVideoTime=-1;
+let reps=0;
+let phase="ready";
+let sessionClaimed=false;
+let sessionActive=false;
+let detectorLoading=false;
+let lastRepTime=0;
+
+function setExercise(value){
+  if(sessionActive||cameraStream){showToast("Stop the current session first.");return}
+  exercise=value;reps=0;phase="ready";repDisplay.textContent="0";
+  document.getElementById("pushupChoice").classList.toggle("selected",value==="pushup");
+  document.getElementById("situpChoice").classList.toggle("selected",value==="situp");
+  statusDisplay.textContent=value==="pushup"?"Side view: keep your shoulders, elbows and wrists visible.":"Side view: keep your shoulders, hips and knees visible.";
+}
+document.getElementById("pushupChoice").onclick=()=>setExercise("pushup");
+document.getElementById("situpChoice").onclick=()=>setExercise("situp");
+
+function angle(a,b,c){
+  const radians=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);
+  let degrees=Math.abs(radians*180/Math.PI);
+  if(degrees>180)degrees=360-degrees;
+  return degrees;
+}
+
+function getVisiblePoint(landmarks,index){
+  const p=landmarks[index];
+  return p&&((p.visibility??1)>.45)?p:null;
+}
+
+function getBestSide(landmarks){
+  const sides=[
+    {shoulder:11,elbow:13,wrist:15,hip:23,knee:25},
+    {shoulder:12,elbow:14,wrist:16,hip:24,knee:26}
+  ];
+  let best=null,bestScore=-1;
+  for(const s of sides){
+    const ids=[s.shoulder,s.elbow,s.wrist,s.hip,s.knee];
+    const points=ids.map(i=>getVisiblePoint(landmarks,i));
+    const score=points.reduce((sum,p)=>sum+(p?(p.visibility??1):0),0);
+    if(score>bestScore){bestScore=score;best={s,points}}
+  }
+  return bestScore>=2.7?best:null;
+}
+
+async function loadPoseDetector(){
+  if(landmarker)return landmarker;
+  if(detectorLoading)throw new Error("The pose detector is still loading.");
+  detectorLoading=true;
+  try{
+    const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+    const files=await vision.FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+    landmarker=await vision.PoseLandmarker.createFromOptions(files,{
+      baseOptions:{
+        modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+        delegate:"GPU"
+      },
+      runningMode:"VIDEO",
+      numPoses:1
+    });
+    return landmarker;
+  }catch(error){
+    landmarker=null;
+    throw error;
+  }finally{detectorLoading=false}
+}
+
+async function startTracking(){
+  if(cameraStream)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    showToast("Camera access needs a supported secure browser.");return;
+  }
+  startButton.disabled=true;
+  statusDisplay.textContent="Requesting camera permission...";
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}
+    });
+    video.srcObject=cameraStream;
+    await video.play();
+    placeholder.style.display="none";
+    statusDisplay.textContent="Loading on-device pose detection...";
+    await loadPoseDetector();
+    reps=0;phase="ready";sessionClaimed=false;sessionActive=true;lastRepTime=0;
+    repDisplay.textContent="0";
+    sessionInfo.textContent="Session active. Finish when you're ready to claim XP.";
+    startButton.disabled=true;stopButton.disabled=false;finishButton.disabled=false;
+    statusDisplay.textContent="Get into position. Waiting for your movement.";
+    detectLoop();
+  }catch(error){
+    stopTracking(false);
+    console.error(error);
+    statusDisplay.textContent="Could not start. Check camera permission and internet connection.";
+    showToast("Camera or pose detector could not start.");
+  }finally{
+    startButton.disabled=false;
+  }
+}
+
+function detectLoop(){
+  if(!cameraStream||!landmarker||video.readyState<2)return;
+  if(video.currentTime!==lastVideoTime){
+    lastVideoTime=video.currentTime;
+    try{
+      const result=landmarker.detectForVideo(video,performance.now());
+      if(result.landmarks&&result.landmarks.length){
+        processPose(result.landmarks[0]);
+      }else{
+        statusDisplay.textContent="Body not detected. Move into the camera view.";
+      }
+    }catch(error){console.error(error)}
+  }
+  animationFrame=requestAnimationFrame(detectLoop);
+}
+
+function processPose(landmarks){
+  const chosen=getBestSide(landmarks);
+  if(!chosen){statusDisplay.textContent="Move sideways so your body is visible.";return}
+  const s=chosen.s;
+  let movementAngle;
+  if(exercise==="pushup"){
+    const shoulder=getVisiblePoint(landmarks,s.shoulder);
+    const elbow=getVisiblePoint(landmarks,s.elbow);
+    const wrist=getVisiblePoint(landmarks,s.wrist);
+    if(!shoulder||!elbow||!wrist){statusDisplay.textContent="Keep your arm visible.";return}
+    movementAngle=angle(shoulder,elbow,wrist);
+    if(movementAngle<95){phase="down";statusDisplay.textContent="Good! Now return to the starting position."}
+    else if(movementAngle>155&&phase==="down"){countRep();phase="ready";statusDisplay.textContent="Rep counted! Keep a comfortable pace."}
+    else if(phase==="ready"){statusDisplay.textContent="Ready. Lower with control."}
+  }else{
+    const shoulder=getVisiblePoint(landmarks,s.shoulder);
+    const hip=getVisiblePoint(landmarks,s.hip);
+    const knee=getVisiblePoint(landmarks,s.knee);
+    if(!shoulder||!hip||!knee){statusDisplay.textContent="Keep your upper body and knees visible.";return}
+    movementAngle=angle(shoulder,hip,knee);
+    if(movementAngle<85){phase="up";statusDisplay.textContent="Good! Return to your starting position."}
+    else if(movementAngle>135&&phase==="up"){countRep();phase="ready";statusDisplay.textContent="Rep counted! Keep a comfortable pace."}
+    else if(phase==="ready"){statusDisplay.textContent="Ready. Sit up with control."}
+  }
+}
+
+function countRep(){
+  const now=Date.now();
+  if(now-lastRepTime<700)return;
+  lastRepTime=now;reps++;
+  repDisplay.textContent=String(reps);
+  sessionInfo.textContent=reps+" reps detected. Session reward: up to "+Math.min(reps*5,100)+" XP.";
+}
+
+function stopTracking(showMessage=true){
+  if(animationFrame)cancelAnimationFrame(animationFrame);
+  animationFrame=null;
+  if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}
+  video.srcObject=null;placeholder.style.display="grid";
+  stopButton.disabled=true;startButton.disabled=false;
+  if(showMessage)statusDisplay.textContent="Camera stopped.";
+  if(!sessionActive)finishButton.disabled=true;
+}
+
+function finishSession(){
+  if(!sessionActive||sessionClaimed)return;
+  sessionClaimed=true;sessionActive=false;
+  stopTracking(false);
+  const reward=Math.min(reps*5,100);
+  if(reward>0){
+    const oldLevel=getLevel();xp+=reward;saveProgress();checkLevelUp(oldLevel);
+    showToast("Session complete! +"+reward+" XP");
+  }else{
+    showToast("No reps detected. No XP awarded.");
+  }
+  sessionInfo.textContent="Last session: "+reps+" reps. "+reward+" XP awarded.";
+  statusDisplay.textContent="Session finished. Great work!";
+  finishButton.disabled=true;
+  update();
+}
+
+startButton.addEventListener("click",startTracking);
+stopButton.addEventListener("click",()=>stopTracking());
+finishButton.addEventListener("click",finishSession);
+
+/* MAIN UPDATE */
+function update(){
+  const level=getLevel(),progress=getProgress();
+  const total=completed.length+customTasks.filter(t=>t.done).length;
+  document.getElementById("homeUsername").textContent=username;
+  document.getElementById("profileUsername").textContent=username;
+  document.getElementById("homeLevel").textContent="LEVEL "+level;
+  document.getElementById("levelStat").textContent=level;
+  document.getElementById("profileLevel").textContent="LEVEL "+level;
+  document.getElementById("xpText").textContent=progress+" / 500 XP";
+  document.getElementById("xpBar").style.width=(progress/500*100)+"%";
+  document.getElementById("totalXP").textContent=xp+" TOTAL XP";
+  document.getElementById("nextLevel").textContent=(500-progress)+" XP TO NEXT LEVEL";
+  document.getElementById("completed").textContent=total;
+  document.getElementById("profileCompleted").textContent=total;
+  document.getElementById("profileXP").textContent=xp;
+  document.getElementById("rankYourXP").textContent="You have "+xp+" XP.";
+  document.getElementById("rankYourLevel").textContent="You are level "+level+".";
+  document.getElementById("usernameInput").value=username;
+  renderDaily();renderCustom();
+}
 update();
-
 </script>
 </body>
 </html>
