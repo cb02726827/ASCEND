@@ -4,236 +4,604 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASCEND | Fitness RPG</title>
+<meta name="theme-color" content="#080d1b">
+<title>ASCEND | Level Up Your Life</title>
+
 <style>
+:root {
+  --bg: #070b16;
+  --panel: #101a30;
+  --panel2: #142440;
+  --blue: #258dff;
+  --cyan: #58c7ff;
+  --text: #f3f7ff;
+  --muted: #8497b7;
+  --border: rgba(91,153,255,.17);
+}
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080d1b;
-  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -20%, #153c70 0%, transparent 48%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
 }
+
 header {
-  padding: 24px 20px;
-  background: #101a32;
-  border-bottom: 1px solid #20345a;
+  padding: 24px 21px 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,11,22,.75);
 }
+
 .logo {
-  color: #43a5ff;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 4px;
+  font-size: 27px;
+  font-weight: 950;
+  letter-spacing: 5px;
+  color: white;
+  text-shadow: 0 0 22px rgba(37,141,255,.55);
 }
-header p { color: #91a6c9; margin-bottom: 0; }
+
+.logo span { color: var(--cyan); }
+
+.header-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.status {
+  font-size: 11px;
+  color: #68d6ff;
+  background: rgba(37,141,255,.12);
+  border: 1px solid rgba(37,141,255,.3);
+  padding: 8px 11px;
+  border-radius: 30px;
+}
+
 main {
   max-width: 650px;
   margin: auto;
-  padding: 20px;
+  padding: 22px 17px 110px;
 }
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 0 0 7px;
+  letter-spacing: -.8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .card {
-  background: #111c33;
-  border: 1px solid #263a60;
-  border-radius: 15px;
-  padding: 19px;
-  margin-bottom: 17px;
+  background: linear-gradient(145deg, #142747, #0d172b 75%);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 20px;
+  margin-top: 17px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18);
 }
-h2 { margin-top: 0; }
-.muted { color: #9aaccb; }
-.level {
+
+.player-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(37,141,255,.28), transparent 48%),
+    linear-gradient(135deg,#142c50,#101a30);
+}
+
+.player-card:after {
+  content: "A";
+  position: absolute;
+  right: 16px;
+  top: -34px;
+  font-size: 190px;
+  font-weight: 950;
+  color: rgba(83,166,255,.055);
+  pointer-events: none;
+}
+
+.player-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
+
+.player-name {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.rank {
+  color: #9edcff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+
 .level-number {
-  font-size: 35px;
-  font-weight: bold;
-  color: #43a5ff;
+  font-size: 57px;
+  font-weight: 900;
+  line-height: 1;
+  color: white;
+  text-shadow: 0 0 25px rgba(37,141,255,.55);
 }
+
+.level-caption {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.xp-total {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
 .bar {
-  height: 12px;
-  background: #26344e;
-  border-radius: 20px;
+  height: 10px;
+  background: #253956;
+  border-radius: 30px;
   overflow: hidden;
-  margin-top: 12px;
+  margin-top: 21px;
+  position: relative;
+  z-index: 1;
 }
+
 .fill {
   height: 100%;
-  background: #278cff;
   width: 0%;
-  transition: width .3s;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#1673ff,#65d5ff);
+  box-shadow: 0 0 14px #278dff;
+  transition: width .4s ease;
 }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 9px;
+  position: relative;
+  z-index: 1;
+}
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
+  margin-top: 15px;
 }
+
 .stat {
-  background: #182743;
-  padding: 15px;
-  border-radius: 12px;
+  background: rgba(18,34,58,.9);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px;
 }
-.stat strong {
-  display: block;
-  color: #43a5ff;
-  font-size: 23px;
-  margin-top: 7px;
+
+.stat-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
 }
-.quest {
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 850;
+  color: var(--cyan);
+  margin-top: 9px;
+}
+
+.section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid #263a60;
+  margin: 26px 2px 12px;
 }
-.quest:last-child { border-bottom: none; }
+
+.section-heading h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.section-heading span {
+  color: var(--cyan);
+  font-size: 11px;
+}
+
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.quest:last-child { border: 0; }
+
+.quest-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(37,141,255,.13);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.quest-info { flex: 1; min-width: 0; }
+
+.quest-title {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.quest-description {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.reward {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
 button {
-  background: #278cff;
-  color: white;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-weight: bold;
+  font-family: inherit;
   cursor: pointer;
 }
-button:disabled {
-  background: #35435b;
-  color: #aab6c9;
+
+.claim {
+  border: 1px solid rgba(69,158,255,.4);
+  background: linear-gradient(135deg,#1681ff,#36b4ff);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 10px 13px;
+  border-radius: 9px;
+  box-shadow: 0 0 15px rgba(37,141,255,.2);
 }
+
+.claim:disabled {
+  background: #263a56;
+  border-color: #344963;
+  color: #9eafc5;
+  box-shadow: none;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 19px;
+  background: linear-gradient(135deg,rgba(20,70,125,.5),rgba(13,23,43,.8));
+}
+
+.welcome-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome h2 { margin: 0 0 8px; font-size: 18px; }
+
+.screen { display: none; }
+.screen.active { display: block; animation: appear .25s ease; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-line {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.profile-line:last-child { border: 0; }
+
+.profile-line span { color: var(--muted); }
+
 nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
   display: flex;
   justify-content: space-around;
-  gap: 5px;
-  padding: 15px 5px;
-  background: #101a32;
-  position: sticky;
-  bottom: 0;
+  background: rgba(9,16,31,.96);
+  border-top: 1px solid var(--border);
+  padding: 10px 4px max(12px, env(safe-area-inset-bottom));
+  backdrop-filter: blur(16px);
 }
+
 nav button {
+  border: 0;
   background: transparent;
-  color: #a8b8d3;
-  padding: 10px 8px;
+  color: #8192ad;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 7px 10px;
+  border-radius: 10px;
 }
-nav button.active { color: #43a5ff; }
-.screen { display: none; }
-.screen.active { display: block; }
+
+nav button.active {
+  color: #65caff;
+  background: rgba(37,141,255,.13);
+}
+
+.nav-icon {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">ASCEND</div>
-  <p>BUILD YOURSELF. LEVEL UP.</p>
+  <div>
+    <div class="logo">ASCEND<span>.</span></div>
+    <div class="header-label">LEVEL UP YOUR LIFE</div>
+  </div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <main>
-  <section id="home" class="screen active">
-    <div class="card">
-      <div class="level">
-        <div>
-          <div class="muted">CURRENT LEVEL</div>
-          <div class="level-number" id="level">1</div>
-        </div>
-        <div style="text-align:right">
-          <div class="muted">TOTAL XP</div>
-          <strong id="xp">0 XP</strong>
-        </div>
+
+<section id="home" class="screen active">
+  <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+  <h1>Welcome back, Ascender.</h1>
+  <div class="subtitle">Small steps. Real progress. Keep climbing.</div>
+
+  <div class="card player-card">
+    <div class="player-top">
+      <div>
+        <div class="player-name">PLAYER PROFILE</div>
+        <div class="rank">ROOKIE ASCENDER</div>
+        <div class="level-number" id="level">01</div>
+        <div class="level-caption">CURRENT LEVEL</div>
       </div>
-      <div class="bar"><div class="fill" id="progress"></div></div>
-      <p class="muted" id="next">0 / 500 XP to next level</p>
-    </div>
-
-    <div class="stats">
-      <div class="stat">QUESTS COMPLETED<strong id="completed">0</strong></div>
-      <div class="stat">CURRENT STREAK<strong id="streak">0 days</strong></div>
-    </div>
-
-    <div class="card" style="margin-top:17px">
-      <h2>Welcome to ASCEND</h2>
-      <p class="muted">Every workout is progress. Every day is another opportunity to level up.</p>
-    </div>
-  </section>
-
-  <section id="quests" class="screen">
-    <div class="card">
-      <h2>Daily Quests</h2>
-      <p class="muted">Complete your quests to earn XP!</p>
-
-      <div class="quest">
-        <div>🚶 Movement<br><small class="muted">Take a short walk · 50 XP</small></div>
-        <button onclick="claim(0)">Claim</button>
-      </div>
-
-      <div class="quest">
-        <div>💧 Hydration<br><small class="muted">Drink some water · 25 XP</small></div>
-        <button onclick="claim(1)">Claim</button>
-      </div>
-
-      <div class="quest">
-        <div>💪 Strength<br><small class="muted">Complete a comfortable strength session · 75 XP</small></div>
-        <button onclick="claim(2)">Claim</button>
-      </div>
-
-      <div class="quest">
-        <div>🧘 Recovery<br><small class="muted">Stretch or take time to recover · 50 XP</small></div>
-        <button onclick="claim(3)">Claim</button>
+      <div style="text-align:right">
+        <div class="level-caption">TOTAL EXPERIENCE</div>
+        <div class="xp-total" id="xp">0 XP</div>
       </div>
     </div>
-  </section>
 
-  <section id="ranks" class="screen">
-    <div class="card">
-      <h2>🏆 Rankings</h2>
-      <p class="muted">Your future competition starts here.</p>
-      <p>Global leaderboard coming soon!</p>
-      <p class="muted">Online rankings will require accounts and a shared database.</p>
+    <div class="bar">
+      <div class="fill" id="progress"></div>
     </div>
-  </section>
+    <div class="progress-label">
+      <span id="next">0 / 500 XP</span>
+      <span>NEXT LEVEL</span>
+    </div>
+  </div>
 
-  <section id="profile" class="screen">
-    <div class="card">
-      <h2>Your Profile</h2>
-      <p>Player: ASCENDER</p>
-      <p>Level: <strong id="profileLevel">1</strong></p>
-      <p>Total XP: <strong id="profileXP">0</strong></p>
-      <p>Completed quests: <strong id="profileCompleted">0</strong></p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">QUESTS COMPLETED</div>
+      <div class="stat-value" id="completed">0</div>
     </div>
-  </section>
+    <div class="stat">
+      <div class="stat-label">CURRENT STREAK</div>
+      <div class="stat-value" id="streak">0 days</div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>Today's Mission</h2>
+    <span>DAILY QUESTS</span>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="quest">
+      <div class="quest-icon">🚶</div>
+      <div class="quest-info">
+        <div class="quest-title">Movement</div>
+        <div class="quest-description">Take a short walk.</div>
+        <div class="reward">+50 XP</div>
+      </div>
+      <button class="claim" onclick="claim(0)">Claim</button>
+    </div>
+
+    <div class="quest">
+      <div class="quest-icon">💧</div>
+      <div class="quest-info">
+        <div class="quest-title">Hydration</div>
+        <div class="quest-description">Drink some water.</div>
+        <div class="reward">+25 XP</div>
+      </div>
+      <button class="claim" onclick="claim(1)">Claim</button>
+    </div>
+
+    <div class="quest">
+      <div class="quest-icon">💪</div>
+      <div class="quest-info">
+        <div class="quest-title">Strength</div>
+        <div class="quest-description">Complete a comfortable strength session.</div>
+        <div class="reward">+75 XP</div>
+      </div>
+      <button class="claim" onclick="claim(2)">Claim</button>
+    </div>
+
+    <div class="quest">
+      <div class="quest-icon">🧘</div>
+      <div class="quest-info">
+        <div class="quest-title">Recovery</div>
+        <div class="quest-description">Stretch or take time to recover.</div>
+        <div class="reward">+50 XP</div>
+      </div>
+      <button class="claim" onclick="claim(3)">Claim</button>
+    </div>
+  </div>
+
+  <div class="card welcome">
+    <div class="welcome-icon">⚡</div>
+    <h2>Progress is earned.</h2>
+    <div class="subtitle">Your next level is waiting. Keep moving at your own pace.</div>
+  </div>
+</section>
+
+<section id="quests" class="screen">
+  <div class="eyebrow">YOUR OBJECTIVES</div>
+  <h1>Daily Quests</h1>
+  <div class="subtitle">Complete missions and earn experience.</div>
+  <div class="card">
+    <div class="quest">
+      <div class="quest-icon">🚶</div>
+      <div class="quest-info">
+        <div class="quest-title">Movement</div>
+        <div class="quest-description">Take a short walk.</div>
+        <div class="reward">+50 XP</div>
+      </div>
+      <button class="claim" onclick="claim(0)">Claim</button>
+    </div>
+    <div class="quest">
+      <div class="quest-icon">💧</div>
+      <div class="quest-info">
+        <div class="quest-title">Hydration</div>
+        <div class="quest-description">Drink some water.</div>
+        <div class="reward">+25 XP</div>
+      </div>
+      <button class="claim" onclick="claim(1)">Claim</button>
+    </div>
+    <div class="quest">
+      <div class="quest-icon">💪</div>
+      <div class="quest-info">
+        <div class="quest-title">Strength</div>
+        <div class="quest-description">Complete a comfortable strength session.</div>
+        <div class="reward">+75 XP</div>
+      </div>
+      <button class="claim" onclick="claim(2)">Claim</button>
+    </div>
+    <div class="quest">
+      <div class="quest-icon">🧘</div>
+      <div class="quest-info">
+        <div class="quest-title">Recovery</div>
+        <div class="quest-description">Stretch or take time to recover.</div>
+        <div class="reward">+50 XP</div>
+      </div>
+      <button class="claim" onclick="claim(3)">Claim</button>
+    </div>
+  </div>
+</section>
+
+<section id="ranks" class="screen">
+  <div class="eyebrow">THE COMMUNITY</div>
+  <h1>Rankings</h1>
+  <div class="subtitle">A place for future competition.</div>
+  <div class="card welcome">
+    <div class="welcome-icon">🏆</div>
+    <h2>Leaderboard coming soon</h2>
+    <div class="subtitle">Online player rankings will arrive in a future update.</div>
+  </div>
+</section>
+
+<section id="profile" class="screen">
+  <div class="eyebrow">YOUR ACCOUNT</div>
+  <h1>Player Profile</h1>
+  <div class="card">
+    <div class="profile-line"><span>Username</span><strong>ASCENDER</strong></div>
+    <div class="profile-line"><span>Level</span><strong id="profileLevel">1</strong></div>
+    <div class="profile-line"><span>Total XP</span><strong id="profileXP">0</strong></div>
+    <div class="profile-line"><span>Completed quests</span><strong id="profileCompleted">0</strong></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px">Your journey</h2>
+    <p class="notice">Your progress is currently saved on this device. Account syncing and online profiles are planned for a future update.</p>
+  </div>
+</section>
+
 </main>
 
 <nav>
-  <button class="active" onclick="showScreen('home',this)">Home</button>
-  <button onclick="showScreen('quests',this)">Quests</button>
-  <button onclick="showScreen('ranks',this)">Ranks</button>
-  <button onclick="showScreen('profile',this)">Profile</button>
+  <button class="active" onclick="showScreen('home',this)">
+    <span class="nav-icon">⌂</span>HOME
+  </button>
+  <button onclick="showScreen('quests',this)">
+    <span class="nav-icon">⚡</span>QUESTS
+  </button>
+  <button onclick="showScreen('ranks',this)">
+    <span class="nav-icon">🏆</span>RANKS
+  </button>
+  <button onclick="showScreen('profile',this)">
+    <span class="nav-icon">◉</span>PROFILE
+  </button>
 </nav>
 
 <script>
 let xp = Number(localStorage.getItem("ascendXP")) || 0;
 let completed = JSON.parse(localStorage.getItem("ascendCompleted") || "[]");
-
-const rewards = [50, 25, 75, 50];
+const rewards = [50,25,75,50];
 
 function update() {
   const level = Math.floor(xp / 500) + 1;
   const progress = xp % 500;
 
-  document.getElementById("level").textContent = level;
+  document.getElementById("level").textContent =
+    String(level).padStart(2,"0");
+
   document.getElementById("xp").textContent = xp + " XP";
-  document.getElementById("progress").style.width = (progress / 500 * 100) + "%";
-  document.getElementById("next").textContent = progress + " / 500 XP to next level";
+  document.getElementById("progress").style.width =
+    (progress / 500 * 100) + "%";
+
+  document.getElementById("next").textContent =
+    progress + " / 500 XP";
+
   document.getElementById("completed").textContent = completed.length;
   document.getElementById("profileLevel").textContent = level;
   document.getElementById("profileXP").textContent = xp;
   document.getElementById("profileCompleted").textContent = completed.length;
 
-  document.querySelectorAll(".quest button").forEach((button, i) => {
-    button.disabled = completed.includes(i);
-    button.textContent = completed.includes(i) ? "Completed" : "Claim";
+  document.querySelectorAll(".claim").forEach((button) => {
+    const index = Number(button.getAttribute("onclick").match(/\d+/)[0]);
+    button.disabled = completed.includes(index);
+    button.textContent = completed.includes(index) ? "Done ✓" : "Claim";
   });
 
-  localStorage.setItem("ascendXP", xp);
-  localStorage.setItem("ascendCompleted", JSON.stringify(completed));
+  localStorage.setItem("ascendXP",xp);
+  localStorage.setItem("ascendCompleted",JSON.stringify(completed));
 }
 
 function claim(index) {
@@ -243,11 +611,16 @@ function claim(index) {
   update();
 }
 
-function showScreen(id, button) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+function showScreen(id,button) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
   document.getElementById(id).classList.add("active");
   button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 update();
